@@ -6,7 +6,7 @@ type Props = {
   title: string;
   description: string;
   price: number;
-  image?: string;
+  image: string;
 };
 
 const FoodItemCard = ({ title, description, price, image }: Props) => {
@@ -15,7 +15,7 @@ const FoodItemCard = ({ title, description, price, image }: Props) => {
       {/* image */}
       <div className={styles.menuItemImgWrapper}>
         <Image
-          src={image || "/images/menu/placeholder.jpg"}
+          src={image}
           alt={title}
           fill
           sizes="(max-width: 768px) 100vw, 250px"

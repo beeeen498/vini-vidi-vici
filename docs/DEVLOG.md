@@ -11,4 +11,5 @@ Short dated notes: what changed, which files, why. Newest first.
 - **Removed a phone-only animation setting that never ran** (`FeaturedItems.tsx`); phones keep their current look.
 - **Updated `next` and `eslint-config-next` to 16.5.1** and ran `npm audit fix`: 0 vulnerabilities (was 1 critical, several high).
 - **New tests**: `tests/navigation.spec.ts` (menu → home round trip, hash links from the menu land on their section, no visible scroll jump) and `tests/featured.spec.ts` (phone-size list animation).
+- **Menu images**: `FoodItemCard` now requires an image; removed a fallback to a placeholder file that never existed (`/images/menu/placeholder.jpg`). TypeScript now blocks a dish without a photo.
 - Lint: 9 errors → 0 (7 warnings left, tracked in #4).
