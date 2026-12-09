@@ -15,13 +15,6 @@ const siteConfig = {
     name: "Ben Kedem",
     url: "https://www.benkedem.co/",
   },
-
-  // social links
-  socials: {
-    instagram: "#",
-    tiktok: "#",
-    facebook: "#",
-  },
 };
 
 export default siteConfig;

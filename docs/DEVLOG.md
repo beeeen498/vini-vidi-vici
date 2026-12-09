@@ -14,4 +14,5 @@ Short dated notes: what changed, which files, why. Newest first.
 - **Menu images**: `FoodItemCard` now requires an image; removed a fallback to a placeholder file that never existed (`/images/menu/placeholder.jpg`). TypeScript now blocks a dish without a photo.
 - **README**: removed the leftover "Add screenshots here once you have them:" line.
 - **Footer credit links to the portfolio** (`Footer.tsx`, `config/siteConfig.ts`): "Ben Kedem" opens https://www.benkedem.co/ in a new tab (was `href=""`). Address lives in `siteConfig.creator`. Test: `tests/footer.spec.ts`.
+- **Social icons are decoration** (`SocialsIcons.tsx`, `config/siteConfig.ts`): the restaurant is fictional, so the icons are hidden from screen readers (`aria-hidden`) and no longer look clickable; removed the unused `siteConfig.socials` (`"#"` links). Test: `tests/socials.spec.ts`.
 - Lint: 9 errors → 0 (7 warnings left, tracked in #4).
