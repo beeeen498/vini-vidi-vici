@@ -26,7 +26,9 @@ function handleHashScroll() {
   // wait for the pin to fully settle, scroll once, then reveal
   setTimeout(() => {
     const y = el.getBoundingClientRect().top + window.scrollY - 70;
-    window.scrollTo({ top: y });
+    // "instant" overrides the page's CSS smooth scrolling, so the jump
+    // finishes while the page is still hidden
+    window.scrollTo({ top: y, behavior: "instant" });
     document.documentElement.classList.remove("preScroll");
   }, 400);
 }

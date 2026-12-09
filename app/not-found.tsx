@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./not-found.module.scss";
 
 export default function NotFound() {
@@ -5,10 +6,10 @@ export default function NotFound() {
     <div className={styles.notFound}>
       <h1>404</h1>
       <h2>Page Not Found</h2>
-      <p>The page you're looking for doesn't exist or has been moved.</p>
-      <button>
-        <a href="/">Back to Home</a>
-      </button>
+      <p>The page you&apos;re looking for doesn&apos;t exist or has been moved.</p>
+      <Link href="/" className={styles.homeLink}>
+        Back to Home
+      </Link>
     </div>
   );
 }
