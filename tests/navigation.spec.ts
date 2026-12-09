@@ -73,6 +73,42 @@ for (const [linkName, sectionId] of [
   });
 }
 
+test("going to a home section from the menu shows no visible scroll jump", async ({
+  page,
+}) => {
+  await page.goto("/menu", { waitUntil: "networkidle" });
+
+  // record where #about is in every frame the page is shown
+  // (client-side navigation keeps this script running on the home page)
+  await page.evaluate(() => {
+    const tops: number[] = [];
+    (window as unknown as { __tops: number[] }).__tops = tops;
+    const tick = () => {
+      const about = document.getElementById("about");
+      const hidden = document.documentElement.classList.contains("preScroll");
+      if (about && !hidden) {
+        tops.push(Math.round(about.getBoundingClientRect().top));
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
+  await page.getByRole("link", { name: "About Us", exact: true }).click();
+  await expect(page.locator("html")).not.toHaveClass(/preScroll/, {
+    timeout: 10000,
+  });
+  await page.waitForTimeout(1000); // a smooth scroll would play out in here
+
+  const tops = await page.evaluate(
+    () => (window as unknown as { __tops: number[] }).__tops,
+  );
+  const finalTop = tops.at(-1)!;
+  expect(tops.length).toBeGreaterThan(0);
+  // every frame the visitor saw was already at the final position
+  expect(tops.filter((top) => Math.abs(top - finalTop) > 5)).toEqual([]);
+});
+
 test("menu category selector scrolls to a section", async ({ page }) => {
   await page.goto("/menu");
 
