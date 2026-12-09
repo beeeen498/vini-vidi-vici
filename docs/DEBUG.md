@@ -1,0 +1,41 @@
+# Debug log
+
+Bugs we hit: symptom, error, cause, fix, lesson. Newest first.
+
+## 2026-12-10 — New navigation tests flaky on CI only
+
+- **Symptom:** tests passed locally but failed or needed retries on GitHub Actions.
+- **Error:** `page.goto: Test timeout of 30000ms exceeded` (jump test, every browser) and `Expected: > 0.1, Received: 0.000032` (video time, webkit).
+- **Cause:** (1) `waitUntil: "networkidle"` waits for no network traffic for 0.5 s, which the site's media may never allow on a slow machine. (2) The test scrolled before GSAP had built the hero's scroll animation; GSAP waits for the video's metadata, which loads later on CI.
+- **Fix:** removed `networkidle`; the frame recorder starts with `page.addInitScript`; the round-trip test waits for GSAP's `.pin-spacer` before scrolling.
+- **Lesson:** wait for the thing the test depends on, not for "the page is quiet". Stress-test new e2e tests (`--repeat-each=20 --workers=8`) before pushing. A test that passes only on retry is not fixed.
+
+## 2026-12-10 — Phone-only list animation setting never ran
+
+- **Symptom:** none visible; lint error `react-hooks/set-state-in-effect` in `FeaturedItems.tsx`.
+- **Cause:** `isMobile` was set in an effect *after* the first render, but `useScrollAnimation` builds its animation once, on the first render. Phones always got the desktop trigger.
+- **Fix:** measured both triggers on a phone screen; the unused one would show the lists later, so it was removed. A phone-size test guards today's behavior.
+- **Lesson:** a value that changes after the first render does nothing in code that runs only once. Lint "rules of hooks" errors often hide real bugs.
+
+## 2026-12-10 — Visible scroll jump after switching nav links to `<Link>`
+
+- **Symptom:** clicking "About Us" on the menu page showed the home page, then scrolled about 1400px on screen.
+- **Error:** none; found by recording the section's position in every frame.
+- **Cause:** `html { scroll-behavior: smooth }` made the hero's `window.scrollTo` animate, and the page was shown again right after the scroll *started*. With a full reload (the old `<a>`), this didn't happen.
+- **Fix:** `window.scrollTo({ top: y, behavior: "instant" })` in `Hero.tsx`. A Playwright test now checks every frame shown is already at the final position.
+- **Lesson:** CSS smooth scrolling also affects scroll calls in JavaScript. Tests that check only the final position miss jumps on the way. Compare old and new behavior before blaming new code.
+
+## 2026-12-10 — CI failed on every commit
+
+- **Symptom:** red ❌ on every commit on GitHub.
+- **Error:** `Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server.`
+- **Cause:** Playwright starts the site with `next start`, which needs a build; the workflow never ran `next build`. It worked locally because an old `.next` folder existed.
+- **Fix:** added a "Build the site" step before the tests.
+- **Lesson:** reproduce CI in a fresh clone; a local leftover (`.next`) can hide missing steps.
+
+## 2026-12-10 — Home page rebuilt on every render
+
+- **Symptom:** none visible; lint error "Cannot call impure function during render".
+- **Cause:** `key={pathname + Date.now()}` in `app/page.tsx` gave the page a new key on every render, so React threw it away and rebuilt it (probably a workaround to restart GSAP animations).
+- **Fix:** removed the key; `useGSAP` already cleans up and rebuilds animations. A round-trip test (home → menu → back) guards it.
+- **Lesson:** render code must give the same result every time; let the animation library's cleanup do its job instead of forcing a remount.

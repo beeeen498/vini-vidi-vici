@@ -1,0 +1,14 @@
+# Devlog
+
+Short dated notes: what changed, which files, why. Newest first.
+
+## 2026-12-10 — First-impression fixes (issue #1, PR #7)
+
+- **Portfolio review and plan.** Reviewed the whole project and opened issues #1–#6 on the "Veni Vidi Vici" board: first impressions, accessibility, performance, refactor/SEO, testing, README/GitHub polish.
+- **CI fixed** (`.github/workflows/playwright.yml`): added `npm run build` before the Playwright tests. CI had failed on every commit since tests were added.
+- **Home page no longer rebuilds on every render** (`app/page.tsx`): removed `key={pathname + Date.now()}`; the page is now a server component.
+- **Internal links use `<Link>`** (`Nav.tsx`, `Header.tsx`, `app/not-found.tsx`, `not-found.module.scss`): no full reloads. Hash links from the menu page hide the page on click and let the hero jump to the section (`Hero.tsx`, `behavior: "instant"`). The 404 "Back to Home" is a styled link instead of a link inside a button.
+- **Removed a phone-only animation setting that never ran** (`FeaturedItems.tsx`); phones keep their current look.
+- **Updated `next` and `eslint-config-next` to 16.5.1** and ran `npm audit fix`: 0 vulnerabilities (was 1 critical, several high).
+- **New tests**: `tests/navigation.spec.ts` (menu → home round trip, hash links from the menu land on their section, no visible scroll jump) and `tests/featured.spec.ts` (phone-size list animation).
+- Lint: 9 errors → 0 (7 warnings left, tracked in #4).
