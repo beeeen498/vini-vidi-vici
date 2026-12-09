@@ -46,6 +46,33 @@ test("home page still works after going to the menu and back", async ({
     .toBeLessThan(100);
 });
 
+for (const [linkName, sectionId] of [
+  ["About Us", "about"],
+  ["Reserve Table", "reserve"],
+  ["Contact", "contact"],
+]) {
+  test(`"${linkName}" on the menu page lands on the #${sectionId} section`, async ({
+    page,
+  }) => {
+    await page.goto("/menu");
+    await page.getByRole("link", { name: linkName, exact: true }).click();
+
+    await expect(page).toHaveURL(/\/$/);
+
+    // the section's top sits just under the header (about 70px from the top)
+    const sectionTop = () =>
+      page.evaluate(
+        (id) => document.getElementById(id)!.getBoundingClientRect().top,
+        sectionId,
+      );
+    await expect.poll(sectionTop, { timeout: 10000 }).toBeLessThan(120);
+    expect(await sectionTop()).toBeGreaterThanOrEqual(0);
+
+    // the page is not left hidden by the pre-scroll trick
+    await expect(page.locator("html")).not.toHaveClass(/preScroll/);
+  });
+}
+
 test("menu category selector scrolls to a section", async ({ page }) => {
   await page.goto("/menu");
 
