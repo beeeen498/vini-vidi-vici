@@ -15,4 +15,5 @@ Short dated notes: what changed, which files, why. Newest first.
 - **README**: removed the leftover "Add screenshots here once you have them:" line.
 - **Footer credit links to the portfolio** (`Footer.tsx`, `config/siteConfig.ts`): "Ben Kedem" opens https://www.benkedem.co/ in a new tab (was `href=""`). Address lives in `siteConfig.creator`. Test: `tests/footer.spec.ts`.
 - **Social icons are decoration** (`SocialsIcons.tsx`, `config/siteConfig.ts`): the restaurant is fictional, so the icons are hidden from screen readers (`aria-hidden`) and no longer look clickable; removed the unused `siteConfig.socials` (`"#"` links). Test: `tests/socials.spec.ts`.
+- **About text** (`About.tsx`): "stripped of the bullshit" → "stripped to the essentials", same confident tone.
 - Lint: 9 errors → 0 (7 warnings left, tracked in #4).

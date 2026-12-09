@@ -26,7 +26,7 @@ const About = () => {
         <div className={styles.text}>
           <h2>Italian Cuisine, Done the Right Way</h2>
           <p>
-            We bring classic Italian flavors, stripped of the bullshit and
+            We bring classic Italian flavors, stripped to the essentials and
             elevated with precision, passion, and fire.
           </p>
           <h3>Good food. Great wine. No excuses.</h3>
