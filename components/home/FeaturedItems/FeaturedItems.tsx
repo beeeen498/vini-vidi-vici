@@ -1,26 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { cocktailLists, mockTailLists } from "./data/featuredItemsList";
 import useScrollAnimation from "@/hooks/useScrollAnimation";
 import styles from "./FeaturedItems.module.scss";
 
 const FeaturedItems = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const match = window.matchMedia("(max-width: 740px)").matches;
-    setIsMobile(match);
-  }, []);
-
   const cocktailsRef = useScrollAnimation<HTMLUListElement>({
     from: { x: -150, opacity: 0 },
-    trigger: isMobile ? "top 25%" : "bottom 95%",
+    trigger: "bottom 95%",
   });
 
   const mocktailsRef = useScrollAnimation<HTMLUListElement>({
     from: { x: 150, opacity: 0 },
-    trigger: isMobile ? "top 25%" : "bottom 95%",
+    trigger: "bottom 95%",
   });
 
   return (
