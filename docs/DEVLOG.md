@@ -13,4 +13,5 @@ Short dated notes: what changed, which files, why. Newest first.
 - **New tests**: `tests/navigation.spec.ts` (menu → home round trip, hash links from the menu land on their section, no visible scroll jump) and `tests/featured.spec.ts` (phone-size list animation).
 - **Menu images**: `FoodItemCard` now requires an image; removed a fallback to a placeholder file that never existed (`/images/menu/placeholder.jpg`). TypeScript now blocks a dish without a photo.
 - **README**: removed the leftover "Add screenshots here once you have them:" line.
+- **Footer credit links to the portfolio** (`Footer.tsx`, `config/siteConfig.ts`): "Ben Kedem" opens https://www.benkedem.co/ in a new tab (was `href=""`). Address lives in `siteConfig.creator`. Test: `tests/footer.spec.ts`.
 - Lint: 9 errors → 0 (7 warnings left, tracked in #4).
