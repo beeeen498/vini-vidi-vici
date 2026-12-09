@@ -27,8 +27,14 @@ test("home page still works after going to the menu and back", async ({
     page.evaluate(
       () => document.querySelector<HTMLVideoElement>("#hero video")!.currentTime,
     );
+  // GSAP builds the scroll animation only after the video's metadata loads
+  // (slow on CI); the pin wraps the video in a .pin-spacer once it's built
+  await expect(page.locator("#hero .pin-spacer")).toBeAttached({
+    timeout: 15000,
+  });
   const before = await videoTime();
   await page.mouse.wheel(0, 400);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await expect
     .poll(videoTime, { timeout: 10000 })
     .toBeGreaterThan(before + 0.1);
@@ -76,11 +82,10 @@ for (const [linkName, sectionId] of [
 test("going to a home section from the menu shows no visible scroll jump", async ({
   page,
 }) => {
-  await page.goto("/menu", { waitUntil: "networkidle" });
-
-  // record where #about is in every frame the page is shown
-  // (client-side navigation keeps this script running on the home page)
-  await page.evaluate(() => {
+  // record where #about is in every frame the page is shown. An init script
+  // starts on every new page, so the recorder runs however the page loads
+  // (client-side navigation keeps it running on the home page)
+  await page.addInitScript(() => {
     const tops: number[] = [];
     (window as unknown as { __tops: number[] }).__tops = tops;
     const tick = () => {
@@ -93,6 +98,7 @@ test("going to a home section from the menu shows no visible scroll jump", async
     };
     requestAnimationFrame(tick);
   });
+  await page.goto("/menu");
 
   await page.getByRole("link", { name: "About Us", exact: true }).click();
   await expect(page.locator("html")).not.toHaveClass(/preScroll/, {
