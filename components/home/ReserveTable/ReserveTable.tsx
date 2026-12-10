@@ -55,6 +55,7 @@ const ReserveTable = () => {
       <LazyVideo
         src="/videos/Reserve/date.mp4"
         className={styles.reserveVideo}
+        toggleClassName={styles.videoToggle}
       />
 
       {/* title */}

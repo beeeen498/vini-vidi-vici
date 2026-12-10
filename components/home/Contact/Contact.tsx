@@ -100,6 +100,7 @@ const Contact = () => {
           <LazyVideo
             src="/videos/Contact/pizza.mp4"
             className={styles.contactVideo}
+            toggleClassName={styles.videoToggle}
           />
           <div className={styles.videoLines}>
             <div className={`${styles.line} ${styles.line1}`} />

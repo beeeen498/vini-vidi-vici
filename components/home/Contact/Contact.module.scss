@@ -30,6 +30,12 @@
       z-index: 1;
     }
 
+    // the video is 80% tall and centred, so its bottom edge is 10% up
+    .videoToggle {
+      bottom: calc(10% + 14px);
+      right: 14px;
+    }
+
     .videoLines {
       position: absolute;
       inset: 0;

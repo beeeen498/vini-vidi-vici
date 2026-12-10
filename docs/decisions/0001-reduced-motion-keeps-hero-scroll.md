@@ -31,6 +31,11 @@ developers, designers and hiring managers; some of them use "Reduce motion".
 slide-ins, the leaf parallax and smooth scrolling (`lib/motion.ts`), and keeps
 the hero's scroll-driven video.
 
+Update (code review, same day): the two looping background videos (contact
+pizza, reservation) play on their own, so they are the opposite of the hero:
+with "Reduce motion" on they don't start, and every visitor gets a pause/play
+button (WCAG 2.2.2, level A). See `components/global/LazyVideo`.
+
 ## Why
 
 - The hero only moves while the visitor scrolls and stops when they stop; it
