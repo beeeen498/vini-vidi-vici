@@ -2,6 +2,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Nav from "../Nav/Nav";
 import styles from "./Header.module.scss";
 
@@ -17,7 +18,7 @@ const Header = () => {
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
-      <a
+      <Link
         href="/"
         onClick={(e) => {
           if (pathname === "/") {
@@ -27,7 +28,7 @@ const Header = () => {
         }}
       >
         <Image className={styles.logo} src="/images/logo.png" alt="logo" width={120} height={30} style={{ objectFit: "contain" }} />
-      </a>
+      </Link>
       <Nav />
     </header>
   );

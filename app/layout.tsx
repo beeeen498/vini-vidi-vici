@@ -3,6 +3,7 @@ import { Playfair_Display, Mona_Sans } from "next/font/google";
 import StructuredData from "@/components/global/StructuredData/StructuredData";
 import Header from "@/components/global/Header/Header";
 import Footer from "@/components/global/Footer/Footer";
+import { hideOnLoadWithHashScript } from "@/lib/hashNavigation";
 import "@/styles/main.scss";
 
 export const metadata: Metadata = {
@@ -44,7 +45,7 @@ export default function RootLayout({
         <StructuredData />
         <script
           dangerouslySetInnerHTML={{
-            __html: `if (window.location.hash) document.documentElement.classList.add('preScroll');`,
+            __html: hideOnLoadWithHashScript,
           }}
         />
         <Header />

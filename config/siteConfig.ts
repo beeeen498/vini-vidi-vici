@@ -10,11 +10,10 @@ const siteConfig = {
     friSat: "12:00 - 00:00",
   },
 
-  // social links
-  socials: {
-    instagram: "#",
-    tiktok: "#",
-    facebook: "#",
+  // creator of this site (footer credit)
+  creator: {
+    name: "Ben Kedem",
+    url: "https://www.benkedem.co/",
   },
 };
 

@@ -1,0 +1,22 @@
+# Devlog
+
+Short dated notes: what changed, which files, why. Newest first.
+
+## 2026-12-10 — First-impression fixes (issue #1, PR #7)
+
+- **Portfolio review and plan.** Reviewed the whole project and opened issues #1–#6 on the "Veni Vidi Vici" board: first impressions, accessibility, performance, refactor/SEO, testing, README/GitHub polish.
+- **CI fixed** (`.github/workflows/playwright.yml`): added `npm run build` before the Playwright tests. CI had failed on every commit since tests were added.
+- **Home page no longer rebuilds on every render** (`app/page.tsx`): removed `key={pathname + Date.now()}`; the page is now a server component.
+- **Internal links use `<Link>`** (`Nav.tsx`, `Header.tsx`, `app/not-found.tsx`, `not-found.module.scss`): no full reloads. Hash links from the menu page hide the page on click and let the hero jump to the section (`Hero.tsx`, `behavior: "instant"`). The 404 "Back to Home" is a styled link instead of a link inside a button.
+- **Removed a phone-only animation setting that never ran** (`FeaturedItems.tsx`); phones keep their current look.
+- **Updated `next` and `eslint-config-next` to 16.5.1** and ran `npm audit fix`: 0 vulnerabilities (was 1 critical, several high).
+- **New tests**: `tests/navigation.spec.ts` (menu → home round trip, hash links from the menu land on their section, no visible scroll jump) and `tests/featured.spec.ts` (phone-size list animation).
+- **Menu images**: `FoodItemCard` now requires an image; removed a fallback to a placeholder file that never existed (`/images/menu/placeholder.jpg`). TypeScript now blocks a dish without a photo.
+- **README**: removed the leftover "Add screenshots here once you have them:" line.
+- **Footer credit links to the portfolio** (`Footer.tsx`, `config/siteConfig.ts`): "Ben Kedem" opens https://www.benkedem.co/ in a new tab (was `href=""`). Address lives in `siteConfig.creator`. Test: `tests/footer.spec.ts`.
+- **Social icons are decoration** (`SocialsIcons.tsx`, `config/siteConfig.ts`): the restaurant is fictional, so the icons are hidden from screen readers (`aria-hidden`) and no longer look clickable; removed the unused `siteConfig.socials` (`"#"` links). Test: `tests/socials.spec.ts`.
+- **About text** (`About.tsx`): "stripped of the bullshit" → "stripped to the essentials", same confident tone.
+- **Code review fixes** (`lib/hashNavigation.ts`, `Nav.tsx`, `Hero.tsx`, `app/layout.tsx`): Cmd/Ctrl-click on section links opens a new tab normally; the hidden page always shows again after 3 s. Tests for both in `tests/navigation.spec.ts`.
+- **Tests for the 404 link and the logo** (`tests/home-links.spec.ts`): 404 "Back to Home", logo from /menu, logo scrolls to top on home.
+- **Footer credit link for screen readers** (`Footer.tsx`, `styles/main.scss`): the period is no longer part of the link name, and a hidden "(opens in a new tab)" is read out. Added a global `.visuallyHidden` class. The footer test reads the URL from `siteConfig`.
+- Lint: 9 errors → 0 (7 warnings left, tracked in #4).

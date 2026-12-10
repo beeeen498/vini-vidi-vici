@@ -4,18 +4,24 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
+import { hidePageUntilHashScroll, isNewTabClick } from "@/lib/hashNavigation";
 import styles from "./Nav.module.scss";
 
 const Nav = () => {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
-  // smooth scroll when already on home; otherwise the plain <a> full-reloads to /#hash
+  // on home: smooth scroll. From another page: hide the page until the hero's
+  // scroll pin is built; Hero then jumps to the #hash and shows the page again.
+  // New-tab clicks are left to the browser.
   const goTo = (e: React.MouseEvent, hash: string) => {
+    if (isNewTabClick(e)) return;
     setIsOpen(false);
     if (pathname === "/") {
       e.preventDefault();
       document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      hidePageUntilHashScroll();
     }
   };
 
@@ -51,19 +57,19 @@ const Nav = () => {
           </Link>
         </li>
         <li className={styles.navListItem}>
-          <a href="/#about" onClick={(e) => goTo(e, "about")}>
+          <Link href="/#about" scroll={false} onClick={(e) => goTo(e, "about")}>
             About Us
-          </a>
+          </Link>
         </li>
         <li className={styles.navListItem}>
-          <a href="/#reserve" onClick={(e) => goTo(e, "reserve")}>
+          <Link href="/#reserve" scroll={false} onClick={(e) => goTo(e, "reserve")}>
             Reserve Table
-          </a>
+          </Link>
         </li>
         <li className={styles.navListItem}>
-          <a href="/#contact" onClick={(e) => goTo(e, "contact")}>
+          <Link href="/#contact" scroll={false} onClick={(e) => goTo(e, "contact")}>
             Contact
-          </a>
+          </Link>
         </li>
       </ul>
     </nav>

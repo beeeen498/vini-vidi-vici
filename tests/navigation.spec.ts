@@ -1,4 +1,11 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+// distance from the top of the screen to a section's top edge, in px
+const sectionTop = (page: Page, id: string) =>
+  page.evaluate(
+    (id) => document.getElementById(id)!.getBoundingClientRect().top,
+    id,
+  );
 
 test("user can navigate to the menu page", async ({ page }) => {
   await page.goto("/");
@@ -8,6 +15,138 @@ test("user can navigate to the menu page", async ({ page }) => {
 
   await expect(page).toHaveURL(/\/menu/);
   await expect(page.getByRole("heading", { name: "OUR MENU" })).toBeVisible();
+});
+
+test("home page still works after going to the menu and back", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Menu", exact: true }).click();
+  await expect(page).toHaveURL(/\/menu/);
+
+  // browser Back = client-side navigation, the home page mounts again
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("#hero h1")).toBeVisible();
+
+  // scrolling should scrub the hero video forward (GSAP ScrollTrigger rebuilt)
+  const videoTime = () =>
+    page.evaluate(
+      () => document.querySelector<HTMLVideoElement>("#hero video")!.currentTime,
+    );
+  // GSAP builds the scroll animation only after the video's metadata loads
+  // (slow on CI); the pin wraps the video in a .pin-spacer once it's built
+  await expect(page.locator("#hero .pin-spacer")).toBeAttached({
+    timeout: 15000,
+  });
+  const before = await videoTime();
+  await page.mouse.wheel(0, 400);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await expect
+    .poll(videoTime, { timeout: 10000 })
+    .toBeGreaterThan(before + 0.1);
+
+  // nav links still scroll to the right section
+  await page.getByRole("link", { name: "About Us" }).click();
+  await expect
+    .poll(async () => Math.abs(await sectionTop(page, "about")), {
+      timeout: 10000,
+    })
+    .toBeLessThan(100);
+});
+
+for (const [linkName, sectionId] of [
+  ["About Us", "about"],
+  ["Reserve Table", "reserve"],
+  ["Contact", "contact"],
+]) {
+  test(`"${linkName}" on the menu page lands on the #${sectionId} section`, async ({
+    page,
+  }) => {
+    await page.goto("/menu");
+    await page.getByRole("link", { name: linkName, exact: true }).click();
+
+    await expect(page).toHaveURL(/\/$/);
+
+    // the section's top sits just under the header (about 70px from the top)
+    await expect
+      .poll(() => sectionTop(page, sectionId), { timeout: 10000 })
+      .toBeLessThan(120);
+    expect(await sectionTop(page, sectionId)).toBeGreaterThanOrEqual(0);
+
+    // the page is not left hidden by the pre-scroll trick
+    await expect(page.locator("html")).not.toHaveClass(/preScroll/);
+  });
+}
+
+for (const startPage of ["/", "/menu"]) {
+  test(`Cmd/Ctrl-click on a section link on ${startPage} opens a new tab and leaves this page alone`, async ({
+    page,
+  }) => {
+    await page.goto(startPage);
+
+    const newTab = page.context().waitForEvent("page");
+    await page
+      .getByRole("link", { name: "About Us", exact: true })
+      .click({ modifiers: ["ControlOrMeta"] });
+    await newTab;
+
+    // this page did not navigate and is not left hidden
+    await expect(page).toHaveURL(new RegExp(`${startPage}$`));
+    await expect(page.locator("html")).not.toHaveClass(/preScroll/);
+  });
+}
+
+test("the page is never left blank if the hero video fails to load", async ({
+  page,
+}) => {
+  // the hero's scroll pin waits for the video; make the video never load
+  await page.route("**/videos/Hero/**", (route) => route.abort());
+
+  await page.goto("/menu");
+  await page.getByRole("link", { name: "About Us", exact: true }).click();
+
+  // without the video the hero never tidies the URL, so #about may stay
+  await expect(page).toHaveURL(/\/(#about)?$/);
+  await expect(page.locator("html")).not.toHaveClass(/preScroll/, {
+    timeout: 5000,
+  });
+});
+
+test("going to a home section from the menu shows no visible scroll jump", async ({
+  page,
+}) => {
+  // record where #about is in every frame the page is shown. An init script
+  // starts on every new page, so the recorder runs however the page loads
+  // (client-side navigation keeps it running on the home page)
+  await page.addInitScript(() => {
+    const tops: number[] = [];
+    (window as unknown as { __tops: number[] }).__tops = tops;
+    const tick = () => {
+      const about = document.getElementById("about");
+      const hidden = document.documentElement.classList.contains("preScroll");
+      if (about && !hidden) {
+        tops.push(Math.round(about.getBoundingClientRect().top));
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await page.goto("/menu");
+
+  await page.getByRole("link", { name: "About Us", exact: true }).click();
+  await expect(page.locator("html")).not.toHaveClass(/preScroll/, {
+    timeout: 10000,
+  });
+  await page.waitForTimeout(1000); // a smooth scroll would play out in here
+
+  const tops = await page.evaluate(
+    () => (window as unknown as { __tops: number[] }).__tops,
+  );
+  const finalTop = tops.at(-1)!;
+  expect(tops.length).toBeGreaterThan(0);
+  // every frame the visitor saw was already at the final position
+  expect(tops.filter((top) => Math.abs(top - finalTop) > 5)).toEqual([]);
 });
 
 test("menu category selector scrolls to a section", async ({ page }) => {

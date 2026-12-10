@@ -1,18 +1,17 @@
-"use client";
-
 import { FaInstagram, FaTiktok, FaFacebookF } from "react-icons/fa";
-import styles from "./SocialsIcons.module.scss";
 
 interface SocialsIconsProps {
   size: number;
 }
 
+// The restaurant is fictional, so these are decoration only: hidden from
+// screen readers and not styled as clickable.
 const SocialsIcons = ({ size }: SocialsIconsProps) => {
   return (
     <>
-      <FaInstagram className={styles.icon} size={size} aria-label="Instagram" />
-      <FaTiktok className={styles.icon} size={size} aria-label="TikTok" />
-      <FaFacebookF className={styles.icon} size={size} aria-label="Facebook" />
+      <FaInstagram size={size} aria-hidden="true" />
+      <FaTiktok size={size} aria-hidden="true" />
+      <FaFacebookF size={size} aria-hidden="true" />
     </>
   );
 };

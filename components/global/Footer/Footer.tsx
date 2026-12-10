@@ -44,7 +44,15 @@ const Footer = () => {
         <p>
           Created by{" "}
           <span>
-            <Link href={""}>Ben Kedem.</Link>
+            <a
+              href={siteConfig.creator.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {siteConfig.creator.name}
+              <span className="visuallyHidden"> (opens in a new tab)</span>
+            </a>
+            .
           </span>{" "}
           <span>
             <Link href="/credits">Credits for Images</Link>

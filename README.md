@@ -4,7 +4,6 @@ A modern Italian restaurant website showcasing scroll-driven animations, respons
 
 **Live demo:** [vini-vidi-vici.vercel.app](https://vini-vidi-vici.vercel.app)
 
-Add screenshots here once you have them:
 ![Hero](./screenshots/hero.png)
 ![Menu](./screenshots/menu.png)
 
