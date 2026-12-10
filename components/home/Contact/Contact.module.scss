@@ -139,9 +139,9 @@
     width: 100%;
     top: 0;
 
+    // size comes from the image's width/height (see Contact.tsx)
     img {
       position: absolute;
-      height: 150px;
     }
 
     .rightLeaf {
@@ -187,12 +187,6 @@
     .contactUsForm {
       width: 60%;
     }
-
-    .leavesDiv {
-      img {
-        height: 100px;
-      }
-    }
   }
 }
 
@@ -200,12 +194,6 @@
   .contactContainer {
     .contactUsForm {
       width: 60%;
-    }
-
-    .leavesDiv {
-      img {
-        height: 80px;
-      }
     }
   }
 }

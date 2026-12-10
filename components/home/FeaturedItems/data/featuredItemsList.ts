@@ -58,5 +58,3 @@ export const mockTailLists: Drink[] = [
 	price: 29,
  },
 ];
-
-export default { cocktailLists, mockTailLists };

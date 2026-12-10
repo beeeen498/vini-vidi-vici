@@ -44,7 +44,7 @@ const BackToTop = () => {
           cy="28"
           r={RADIUS}
           fill="none"
-          stroke="#E6D393"
+          stroke="currentColor"
           strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray={`${CIRCUMFERENCE}`}
@@ -56,7 +56,7 @@ const BackToTop = () => {
         <path
           d="M28 36 L28 20 M22 26 L28 20 L34 26"
           fill="none"
-          stroke="#E6D393"
+          stroke="currentColor"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"

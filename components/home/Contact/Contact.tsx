@@ -201,7 +201,7 @@ const Contact = () => {
           alt=""
           width={128}
           height={140}
-          // overrides the CSS height so the leaf keeps its shape (as before)
+          // height follows the width, so the leaf keeps its shape
           style={{ height: "auto" }}
         />
         <Image
@@ -211,7 +211,7 @@ const Contact = () => {
           alt=""
           width={128}
           height={117}
-          // overrides the CSS height so the leaf keeps its shape (as before)
+          // height follows the width, so the leaf keeps its shape
           style={{ height: "auto" }}
         />
       </div>

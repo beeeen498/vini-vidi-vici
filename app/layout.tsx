@@ -4,14 +4,20 @@ import StructuredData from "@/components/global/StructuredData/StructuredData";
 import Header from "@/components/global/Header/Header";
 import Footer from "@/components/global/Footer/Footer";
 import { hideOnLoadWithHashScript } from "@/lib/hashNavigation";
+import siteConfig from "@/config/siteConfig";
 import "@/styles/main.scss";
 
 export const metadata: Metadata = {
+  // turns relative links (like the preview image) into full addresses
+  metadataBase: new URL(siteConfig.url),
   title: "Veni Vidi Vici",
   description: "Italian restaurant",
   icons: {
     icon: "/images/icon.ico",
   },
+  // the preview image itself is app/opengraph-image.jpg (made by
+  // scripts/make-preview-image.mjs); X shows it large with this card type
+  twitter: { card: "summary_large_image" },
 };
 
 // Both are variable fonts: one file holds every weight, so no weight list.

@@ -7,6 +7,11 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import styles from "./ReserveTable.module.scss";
 
+// times a table can be booked; today's past times are disabled
+const RESERVATION_TIMES = [
+  "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00",
+];
+
 const ReserveTable = () => {
   const hydrated = useHydrated();
   const [selectedParty, setSelectedParty] = useState<string | null>(null);
@@ -118,33 +123,11 @@ const ReserveTable = () => {
             <option value="" disabled>
               Select a time
             </option>
-            <option value="18:00" disabled={isTimeDisabled("18:00")}>
-              18:00
-            </option>
-            <option value="18:30" disabled={isTimeDisabled("18:30")}>
-              18:30
-            </option>
-            <option value="19:00" disabled={isTimeDisabled("19:00")}>
-              19:00
-            </option>
-            <option value="19:30" disabled={isTimeDisabled("19:30")}>
-              19:30
-            </option>
-            <option value="20:00" disabled={isTimeDisabled("20:00")}>
-              20:00
-            </option>
-            <option value="20:30" disabled={isTimeDisabled("20:30")}>
-              20:30
-            </option>
-            <option value="21:00" disabled={isTimeDisabled("21:00")}>
-              21:00
-            </option>
-            <option value="21:30" disabled={isTimeDisabled("21:30")}>
-              21:30
-            </option>
-            <option value="22:00" disabled={isTimeDisabled("22:00")}>
-              22:00
-            </option>
+            {RESERVATION_TIMES.map((time) => (
+              <option key={time} value={time} disabled={isTimeDisabled(time)}>
+                {time}
+              </option>
+            ))}
           </select>
         </div>
 

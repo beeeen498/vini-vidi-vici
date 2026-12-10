@@ -16,15 +16,17 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 // The title's letters are in the HTML and rise in with a CSS animation
 // (Hero.module.scss), so it starts at first paint instead of waiting for
 // JavaScript. Each letter gets its position, for the stagger.
-// The slogan's lines rise in the same way, after a 1s pause.
+// The slogan's lines rise in the same way, after a pause (TEXT_RISE).
 const SLOGAN_LINES = ["Lose Yourself to", "Italian Flavor"];
+
+// one rhythm for the hero text, in seconds: the CSS animation of the title
+// and slogan (via CSS variables) and the GSAP paragraph both use it
+const TEXT_RISE = { duration: 1.8, stagger: 0.06, sloganDelay: 1 };
 const TITLE = "Veni, Vidi, Vici";
-const TITLE_WORDS = TITLE.split(" ").reduce<{ letter: string; index: number }[][]>(
-  (words, word) => {
-    const start = words.flat().length;
-    return [...words, [...word].map((letter, i) => ({ letter, index: start + i }))];
-  },
-  [],
+// each letter keeps its position in the whole title, for the CSS stagger
+let letterIndex = 0;
+const TITLE_WORDS = TITLE.split(" ").map((word) =>
+  [...word].map((letter) => ({ letter, index: letterIndex++ })),
 );
 
 // jump to a #hash section once the layout is final (used when arriving from another page)
@@ -77,12 +79,11 @@ const Hero = () => {
         gsap.to(paragraphSplit.lines, {
           yPercent: 0,
           opacity: 1,
-          duration: 1.8,
+          duration: TEXT_RISE.duration,
           ease: "expo.out",
-          stagger: 0.06,
-          // continues the slogan's rhythm: 1s, then 0.06s per line, and the
-          // slogan's 2 lines come first
-          delay: 1 + SLOGAN_LINES.length * 0.06,
+          stagger: TEXT_RISE.stagger,
+          // continues the slogan's rhythm: its lines come first
+          delay: TEXT_RISE.sloganDelay + SLOGAN_LINES.length * TEXT_RISE.stagger,
         });
       }
 
@@ -135,7 +136,18 @@ const Hero = () => {
   );
 
   return (
-    <section id="hero" className={styles.hero} ref={containerRef}>
+    <section
+      id="hero"
+      className={styles.hero}
+      ref={containerRef}
+      style={
+        {
+          "--rise-duration": `${TEXT_RISE.duration}s`,
+          "--rise-stagger": `${TEXT_RISE.stagger}s`,
+          "--slogan-delay": `${TEXT_RISE.sloganDelay}s`,
+        } as React.CSSProperties
+      }
+    >
       {/* video */}
       <div className={styles.videoWrapper}>
         <video
