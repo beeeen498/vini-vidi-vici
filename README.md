@@ -81,15 +81,24 @@ node scripts/make-preview-image.mjs
 
 ## Testing
 
-End-to-end tests are written with Playwright, covering the reservation flow and page navigation across Chromium, Firefox, and WebKit.
+Two kinds of tests:
+
+- **Unit tests** ([Vitest](https://vitest.dev)): the plain logic in `lib/` (booking times, contact form checks), in `lib/*.test.ts`. They run in under a second.
+- **End-to-end tests** ([Playwright](https://playwright.dev)): a real browser clicks through a production build, in `tests/`. They run on desktop Chromium, Firefox and WebKit, and the visitor flows also on two phones (`phone-chrome`, `phone-safari`; the list is `PHONE_FLOWS` in `playwright.config.ts`). They include accessibility checks with axe (desktop and phone).
 
 ```bash
-# run all tests
-npx playwright test
+npm test                  # unit tests
+npm run lint              # lint
+npm run typecheck         # TypeScript
 
-# run with the interactive UI
-npx playwright test --ui
+npm run build             # end-to-end tests use the production build
+npx playwright test                          # all browsers (about 10 min)
+npx playwright test --project=chromium       # one browser
+npx playwright test tests/contact-form.spec.ts   # one file
+npx playwright test --ui                     # interactive
 ```
+
+Before a pull request: lint, type check, unit tests and build must pass. CI (`.github/workflows/ci.yml`) runs them on every pull request and push to `main`, then the end-to-end tests with one job per browser; the `test` check passes only if everything did.
 
 ## Credits
 
