@@ -9,6 +9,7 @@ import { chromium } from "@playwright/test";
 
 const base = process.argv[2] ?? "http://localhost:3000";
 const OUTPUT = "app/opengraph-image.jpg";
+const WAIT_LIMIT_MS = 15000; // stop with an error instead of hanging
 
 const browser = await chromium.launch();
 try {
@@ -18,14 +19,24 @@ try {
   });
   const response = await page.goto(base + "/");
   if (!response?.ok()) throw new Error(`${base}/ answered ${response?.status()}`);
+  // the video's first frame and the fonts must be ready before the screenshot
   await page.locator("#hero video").evaluate(
-    (video) =>
-      new Promise((resolve) => {
-        if (video.readyState >= 2) resolve();
-        else video.addEventListener("loadeddata", resolve, { once: true });
+    (video, limit) =>
+      new Promise((resolve, reject) => {
+        if (video.readyState >= 2) return resolve();
+        const timer = setTimeout(() => reject(new Error("hero video didn't load")), limit);
+        video.addEventListener("loadeddata", () => (clearTimeout(timer), resolve()), { once: true });
       }),
+    WAIT_LIMIT_MS,
   );
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(
+    (limit) =>
+      Promise.race([
+        document.fonts.ready,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("fonts didn't load")), limit)),
+      ]),
+    WAIT_LIMIT_MS,
+  );
   // hide what doesn't belong in a preview
   const hidden = await page.evaluate(() => {
     const elements = document.querySelectorAll(

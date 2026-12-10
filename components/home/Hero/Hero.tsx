@@ -16,7 +16,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 // The title's letters are in the HTML and rise in with a CSS animation
 // (Hero.module.scss), so it starts at first paint instead of waiting for
 // JavaScript. Each letter gets its position, for the stagger.
-// The slogan's lines rise in the same way, after a 1s pause.
+// The slogan's lines rise in the same way, after a pause (TEXT_RISE).
 const SLOGAN_LINES = ["Lose Yourself to", "Italian Flavor"];
 
 // one rhythm for the hero text, in seconds: the CSS animation of the title

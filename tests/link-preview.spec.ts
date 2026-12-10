@@ -7,7 +7,7 @@ for (const path of ["/", "/menu", "/credits"]) {
   test(`${path} has a link preview image`, async ({ page, request }) => {
     await page.goto(path);
     const image = await page.locator('meta[property="og:image"]').getAttribute("content");
-    expect(image).toMatch(new RegExp(`^${siteConfig.url}/opengraph-image\\.jpg`));
+    expect(image?.startsWith(`${siteConfig.url}/opengraph-image.jpg`)).toBe(true);
     await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute("content", "1200");
     await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute("content", "630");
     await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute("content", /Veni, Vidi, Vici/);

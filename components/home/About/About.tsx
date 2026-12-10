@@ -1,18 +1,20 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import useScrollAnimation from "@/hooks/useScrollAnimation";
 import { scrollBehavior } from "@/lib/motion";
 import styles from "./About.module.scss";
 
 const About = () => {
+  const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useScrollAnimation<HTMLDivElement>({
     from: { opacity: 0, y: 80 },
     // when the layout is stacked (About.module.scss sets a column direction),
     // the photos sit below the text, so they fade in as soon as they come on
     // screen; re-checked on every resize
     trigger: () => {
-      const section = document.getElementById("about");
+      const section = sectionRef.current;
       const stacked = section && getComputedStyle(section).flexDirection.startsWith("column");
       return stacked ? "top 85%" : "top 30%";
     },
@@ -21,7 +23,7 @@ const About = () => {
   });
 
   return (
-    <section id="about" className={styles.about}>
+    <section id="about" className={styles.about} ref={sectionRef}>
       {/* TEXT */}
       <div className={styles.aboutMainContent}>
         <div className={styles.text}>
