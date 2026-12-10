@@ -22,6 +22,13 @@ const Contact = () => {
     message: "",
   });
 
+  // links a field to its error message, so screen readers read the error
+  // when the field gets focus
+  const errorProps = (field: keyof typeof errors) =>
+    errors[field]
+      ? { "aria-invalid": true, "aria-describedby": `contact-${field}-error` }
+      : {};
+
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
@@ -112,7 +119,12 @@ const Contact = () => {
           </div>
 
           <div className={styles.contactUsInputs}>
+            <label htmlFor="contact-name" className="visuallyHidden">
+              Full name
+            </label>
             <input
+              id="contact-name"
+              {...errorProps("name")}
               className={styles.contactUsInput}
               type="text"
               name="name"
@@ -122,10 +134,17 @@ const Contact = () => {
               onChange={handleChange}
             />
             {errors.name && (
-              <span className={styles.errorMsg}>{errors.name}</span>
+              <span id="contact-name-error" className={styles.errorMsg}>
+                {errors.name}
+              </span>
             )}
 
+            <label htmlFor="contact-email" className="visuallyHidden">
+              Email
+            </label>
             <input
+              id="contact-email"
+              {...errorProps("email")}
               className={styles.contactUsInput}
               type="email"
               name="email"
@@ -134,10 +153,17 @@ const Contact = () => {
               onChange={handleChange}
             />
             {errors.email && (
-              <span className={styles.errorMsg}>{errors.email}</span>
+              <span id="contact-email-error" className={styles.errorMsg}>
+                {errors.email}
+              </span>
             )}
 
+            <label htmlFor="contact-message" className="visuallyHidden">
+              Message
+            </label>
             <textarea
+              id="contact-message"
+              {...errorProps("message")}
               name="message"
               placeholder="How can we help?"
               className={`${styles.contactUsInput} ${styles.contactUsTextarea}`}
@@ -145,7 +171,9 @@ const Contact = () => {
               onChange={handleChange}
             />
             {errors.message && (
-              <span className={styles.errorMsg}>{errors.message}</span>
+              <span id="contact-message-error" className={styles.errorMsg}>
+                {errors.message}
+              </span>
             )}
 
             <button

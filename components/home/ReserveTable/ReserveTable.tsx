@@ -87,8 +87,11 @@ const ReserveTable = () => {
 
         {/* Date */}
         <div className={styles.formField}>
-          <label className={styles.formLabel}>Date</label>
+          <label htmlFor="reservationDate" className={styles.formLabel}>
+            Date
+          </label>
           <DatePicker
+            id="reservationDate"
             selected={selectedDate}
             onChange={(date: Date | null) => setSelectedDate(date)}
             minDate={new Date()}
@@ -149,12 +152,11 @@ const ReserveTable = () => {
         </div>
       </form>
 
-      {/* toast */}
-      {showToast && (
-        <div className={styles.toast}>
-          Reservation confirmed! We look forward to seeing you.
-        </div>
-      )}
+      {/* toast: the status area is always on the page so screen readers
+          announce the message when it appears */}
+      <div role="status" className={showToast ? styles.toast : "visuallyHidden"}>
+        {showToast && "Reservation confirmed! We look forward to seeing you."}
+      </div>
     </section>
   );
 };
