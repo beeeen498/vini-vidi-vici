@@ -8,6 +8,7 @@ Short dated notes: what changed, which files, why. Newest first.
 - **Leftovers** (`pnpm-workspace.yaml`, `postcss.config.mjs`, `package.json`): deleted an unfilled pnpm template (the project uses npm) and removed packages nothing imports: `framer-motion`, `react-responsive`, Tailwind and its PostCSS config.
 - **Small refactors**: removed Contact leaf heights that never applied (the inline `height: auto` wins); back-to-top ring uses `var(--gold)` through `currentColor`; simpler `TITLE_WORDS` in `Hero.tsx`. Contact and back-to-top checked pixel by pixel against main.
 - **Address and hours in one place** (`config/siteConfig.ts`, `Footer.tsx`, `StructuredData.tsx`): the search-engine data typed the address and hours again; both now read `siteConfig` (address split into street/city/country, hours as a list). Footer and data HTML identical to main. Test: `tests/site-info.spec.ts`.
+- **Reservation times from a list** (`ReserveTable.tsx`): 9 copied `<option>` tags became one `RESERVATION_TIMES` list. Same HTML as main.
 
 ## 2026-12-10 — #3 speed (PR #9)
 
