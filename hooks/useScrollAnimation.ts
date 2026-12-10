@@ -1,9 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { prefersReducedMotion } from "@/lib/motion";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type UseScrollAnimationOptions = {
   from: gsap.TweenVars;          // animation start state (e.g. { opacity: 0, y: 80 })
@@ -22,14 +23,16 @@ const useScrollAnimation = <T extends HTMLElement>({
 }: UseScrollAnimationOptions) => {
   const ref = useRef<T>(null);
 
-  useEffect(() => {
+  // runs once after the first render; useGSAP undoes the animation and its
+  // ScrollTrigger when the component goes away
+  useGSAP(() => {
     // with Reduce motion on, elements simply stay in their final place
     if (!ref.current || prefersReducedMotion()) return;
 
     // pick what to animate — the element or its children
     const target = animateChildren ? ref.current.children : ref.current;
 
-    const animation = gsap.from(target, {
+    gsap.from(target, {
       ...from,
       stagger,
       scrollTrigger: {
@@ -37,12 +40,7 @@ const useScrollAnimation = <T extends HTMLElement>({
         start: trigger,
       },
     });
-
-    // cleanup
-    return () => {
-      animation.kill();
-    };
-  }, []);
+  });
 
   return ref;
 };

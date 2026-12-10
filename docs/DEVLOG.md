@@ -10,6 +10,7 @@ Short dated notes: what changed, which files, why. Newest first.
 - **Address and hours in one place** (`config/siteConfig.ts`, `Footer.tsx`, `StructuredData.tsx`): the search-engine data typed the address and hours again; both now read `siteConfig` (address split into street/city/country, hours as a list). Footer and data HTML identical to main. Test: `tests/site-info.spec.ts`.
 - **Reservation times from a list** (`ReserveTable.tsx`): 9 copied `<option>` tags became one `RESERVATION_TIMES` list. Same HTML as main.
 - **Crash page styles** (`app/error.tsx`, new `app/error.module.scss`): inline styles moved to SCSS, gold via `var(--gold)`. Pixel-identical to main (desktop and phone). New test `tests/error-page.spec.ts` shows the page by making `window.scrollTo` throw on `/menu` (no test-only code in the site; breaking `IntersectionObserver` didn't work because Next.js's own link prefetching threw first, outside React).
+- **Scroll-animation hook on `useGSAP`** (`hooks/useScrollAnimation.ts`): React's `useEffect` with a hand-written cleanup became GSAP's `useGSAP` (checked in the package's own README and source: runs once by default, reverts everything it created on unmount). Fixes the last lint warning: lint is now 0 errors, 0 warnings. The 14 animated About/Featured elements end in the same state as on main.
 
 ## 2026-12-10 — #3 speed (PR #9)
 
