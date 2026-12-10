@@ -57,6 +57,12 @@ Full-size original photos live in `source-images/` (kept in git, not deployed). 
 node scripts/resize-images.mjs
 ```
 
+It fails if an image is over 400 KB or `public/images` has an image with no original. To check that no image changed its on-screen size, run the old and new production builds side by side and compare them:
+
+```bash
+node scripts/compare-image-sizes.mjs http://localhost:3001 http://localhost:3000
+```
+
 ## Performance
 
 With a production build running (`npm run build && npm start`), measure Lighthouse scores for the main pages (median of 3 runs, phone and desktop):

@@ -7,10 +7,11 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { chromium } from "playwright";
+import { chromium } from "@playwright/test";
 
 const LIGHTHOUSE = "lighthouse@13.8.0"; // pinned, so before/after use the same version
 const RUNS = 3;
+const RUN_TIME_LIMIT_MS = 3 * 60 * 1000; // a stuck run stops with an error instead of hanging
 const base = process.argv[2] ?? "http://localhost:3000";
 const pages = ["/", "/menu"];
 const formFactors = { phone: [], desktop: ["--preset=desktop"] };
@@ -37,7 +38,7 @@ try {
             "--chrome-flags=--headless=new",
             "--quiet",
           ],
-          { stdio: ["ignore", "ignore", "inherit"], env: { ...process.env, CHROME_PATH: chromium.executablePath() } },
+          { timeout: RUN_TIME_LIMIT_MS, stdio: ["ignore", "ignore", "inherit"], env: { ...process.env, CHROME_PATH: chromium.executablePath() } },
         );
         const report = JSON.parse(readFileSync(out, "utf8"));
         if (report.runtimeError) throw new Error(`${path} ${name}: ${report.runtimeError.message}`);

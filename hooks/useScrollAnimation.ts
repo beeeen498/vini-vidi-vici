@@ -7,8 +7,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 type UseScrollAnimationOptions = {
   from: gsap.TweenVars;          // animation start state (e.g. { opacity: 0, y: 80 })
-  // scroll trigger start (default: "top 30%"); a function is called in the
-  // browser when the animation is set up, e.g. to depend on the screen width
+  // scroll trigger start (default: "top 30%"); a function is re-run by
+  // ScrollTrigger on every resize or rotation, e.g. to depend on screen width
   trigger?: string | (() => string);
   stagger?: number;               // delay between children (default: 0)
   animateChildren?: boolean;      // animate children instead of the element itself
@@ -34,7 +34,7 @@ const useScrollAnimation = <T extends HTMLElement>({
       stagger,
       scrollTrigger: {
         trigger: ref.current,
-        start: typeof trigger === "function" ? trigger() : trigger,
+        start: trigger,
       },
     });
 

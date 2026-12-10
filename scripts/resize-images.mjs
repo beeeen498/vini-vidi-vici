@@ -3,15 +3,22 @@
 //   output:    public/images/   (same folders and file names)
 // Each image is resized to 2x the largest size it is shown at (sharp on
 // high-density screens), so the host doesn't have to resize on every request.
-// Usage: node scripts/resize-images.mjs   — exits non-zero if anything fails
-// or an output is over MAX_BYTES.
-import { mkdirSync, readdirSync, statSync } from "node:fs";
+// Usage: node scripts/resize-images.mjs   — exits non-zero if anything fails,
+// an output is over MAX_BYTES, or public/images has an image with no original
+// (it lists them; delete them by hand if they are no longer used).
+import { existsSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import sharp from "sharp";
 
 const SOURCE = "source-images";
 const OUTPUT = "public/images";
 const MAX_BYTES = 400 * 1024;
+// images in public/images that are made some other way, not from an original
+const NOT_FROM_SOURCE = new Set([
+  "Hero/poster.jpg", // first video frame (ffmpeg, see DEVLOG)
+  "Hero/noise.png", // small texture, already web-sized
+  "Menu/royal-decoration.png", // small ornament, already web-sized
+]);
 
 // first match wins; sizes are 2x the largest on-screen box (measured at
 // 1920px, 1440px and 390px wide). "outside" fills the box like CSS
@@ -62,6 +69,13 @@ for (const file of filesIn(SOURCE)) {
     size: `${info.width}x${info.height}`,
   });
   if (info.size > MAX_BYTES) problems.push(`${rel}: ${Math.round(info.size / 1024)} KB is over the limit`);
+}
+
+for (const file of filesIn(OUTPUT)) {
+  const rel = relative(OUTPUT, file);
+  if (!NOT_FROM_SOURCE.has(rel) && !existsSync(join(SOURCE, rel))) {
+    problems.push(`${rel}: in ${OUTPUT} but has no original in ${SOURCE}`);
+  }
 }
 
 console.table(rows);
