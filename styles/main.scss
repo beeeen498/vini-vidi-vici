@@ -67,6 +67,16 @@ button {
   }
 }
 
+// Keyboard focus: a gold ring with a dark edge, visible on light and dark
+// backgrounds. Only shows for keyboard use (:focus-visible), not mouse clicks.
+// !important on purpose: a focus indicator must never be switched off by a
+// component style (several use `all: unset`, which removes outlines).
+:focus-visible {
+  outline: 2px solid var(--gold) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px var(--black) !important;
+}
+
 // a link that looks like the site's buttons
 .buttonLink {
   box-sizing: content-box; // same sizing as buttons (they use `all: unset`)
