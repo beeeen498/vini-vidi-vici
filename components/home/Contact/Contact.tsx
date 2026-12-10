@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useHydrated } from "@/hooks/useHydrated";
 import gsap from "gsap";
 import LazyVideo from "@/components/global/LazyVideo/LazyVideo";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,6 +11,7 @@ import styles from "./Contact.module.scss";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const Contact = () => {
+  const hydrated = useHydrated();
   const [isClicked, setIsClicked] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -182,6 +184,7 @@ const Contact = () => {
                 isClicked ? styles.sendButtonClicked : styles.sendButton
               }`}
               type="submit"
+              disabled={!hydrated}
             >
               {isClicked ? "SENT!" : "SEND"}
             </button>

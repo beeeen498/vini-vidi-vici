@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { useHydrated } from "@/hooks/useHydrated";
 import LazyVideo from "@/components/global/LazyVideo/LazyVideo";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import styles from "./ReserveTable.module.scss";
 
 const ReserveTable = () => {
+  const hydrated = useHydrated();
   const [selectedParty, setSelectedParty] = useState<string | null>(null);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
@@ -147,7 +149,7 @@ const ReserveTable = () => {
         </div>
 
         <div className={styles.formActions}>
-          <button type="submit" className={styles.submitButton}>
+          <button type="submit" className={styles.submitButton} disabled={!hydrated}>
             Reserve Table
           </button>
         </div>
