@@ -15,37 +15,6 @@
     z-index: 1;
   }
 
-  .progressRing {
-    position: fixed;
-    bottom: 50px;
-    right: 30px;
-    cursor: pointer;
-    z-index: 1000;
-    opacity: 0;
-    // hidden from Tab and screen readers too, until it fades in
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.5s, visibility 0.5s;
-
-    // undo the site-wide button look: only the ring shows
-    display: block;
-    padding: 0;
-    border-radius: 50%;
-    background-color: transparent;
-
-    &:hover {
-      background-color: transparent;
-      transform: translateY(-5px);
-      transition: transform 0.3s;
-    }
-  }
-
-  .show {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-
   // title
   .menuTitleContainer {
     display: flex;
