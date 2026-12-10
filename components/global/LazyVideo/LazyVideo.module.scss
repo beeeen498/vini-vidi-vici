@@ -1,0 +1,23 @@
+// small, quiet pause/play button over a background video;
+// the section that uses the video positions it (toggleClassName)
+.toggle {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 12px;
+  color: var(--white);
+  background-color: rgba(0, 0, 0, 0.55);
+  opacity: 0.7;
+
+  &:hover,
+  &:focus-visible {
+    background-color: rgba(0, 0, 0, 0.8);
+    opacity: 1;
+  }
+}

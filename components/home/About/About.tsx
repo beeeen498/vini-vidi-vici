@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import useScrollAnimation from "@/hooks/useScrollAnimation";
+import { scrollBehavior } from "@/lib/motion";
 import styles from "./About.module.scss";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -38,7 +39,7 @@ const About = () => {
             onClick={() =>
               document
                 .getElementById("reserve")
-                ?.scrollIntoView({ behavior: "smooth" })
+                ?.scrollIntoView({ behavior: scrollBehavior() })
             }
           >
             reserve table
@@ -52,7 +53,7 @@ const About = () => {
           {/* gridItem1 */}
           <Image
             src="/images/AboutUs/image-1.jpg"
-            alt="food"
+            alt=""
             fill
             priority
             style={{ objectFit: "cover", objectPosition: "center" }}
@@ -63,7 +64,7 @@ const About = () => {
           {/* gridItem2 */}
           <Image
             src="/images/AboutUs/image-2.jpg"
-            alt="food"
+            alt=""
             fill
             priority
             style={{ objectFit: "cover", objectPosition: "center" }}
@@ -74,7 +75,7 @@ const About = () => {
           {/* gridItem3 */}
           <Image
             src="/images/AboutUs/image-3-v2.jpg"
-            alt="food"
+            alt=""
             fill
             style={{ objectFit: "cover", objectPosition: "center" }}
           />
@@ -84,7 +85,7 @@ const About = () => {
           {/* gridItem4 */}
           <Image
             src="/images/AboutUs/image-4.jpg"
-            alt="food"
+            alt=""
             fill
             style={{ objectFit: "cover", objectPosition: "center" }}
           />
@@ -94,7 +95,7 @@ const About = () => {
           {/* gridItem5 */}
           <Image
             src="/images/AboutUs/image-5.jpg"
-            alt="food"
+            alt=""
             fill
             style={{ objectFit: "cover", objectPosition: "center" }}
           />
@@ -104,7 +105,7 @@ const About = () => {
           {/* gridItem6 */}
           <Image
             src="/images/AboutUs/image-6.jpg"
-            alt="food"
+            alt=""
             fill
             style={{ objectFit: "cover", objectPosition: "center" }}
           />

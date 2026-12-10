@@ -14,6 +14,27 @@ test("404 page: Back to Home goes to the home page", async ({ page }) => {
   await expect(page.locator("#hero h1")).toBeVisible();
 });
 
+test("404 page: Back to Home turns gold on keyboard focus, like on hover", async ({
+  page,
+}) => {
+  await page.goto("/this-page-does-not-exist");
+  const link = page.getByRole("link", { name: "Back to Home" });
+  const background = () =>
+    link.evaluate((el) => getComputedStyle(el).backgroundColor);
+
+  const resting = await background();
+  await link.hover();
+  await expect.poll(background).not.toBe(resting);
+  await page.waitForTimeout(400); // let the 0.2s colour change finish
+  const hovered = await background();
+  await page.mouse.move(0, 0);
+  await expect.poll(background).toBe(resting);
+
+  await page.keyboard.press("Tab"); // keyboard focus, so :focus-visible applies
+  await link.focus();
+  await expect.poll(background).toBe(hovered);
+});
+
 test("logo on the menu page goes to the home page", async ({ page }) => {
   await page.goto("/menu");
 

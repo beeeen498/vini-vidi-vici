@@ -23,18 +23,3 @@
   }
 }
 
-// a link styled like the site's buttons
-.homeLink {
-  text-transform: uppercase;
-  padding: 10px 20px;
-  border-radius: 30px;
-  background-color: var(--white);
-  color: var(--black);
-  font-weight: bold;
-  transition: background-color 0.2s ease;
-
-  &:hover,
-  &:focus-visible {
-    background-color: var(--gold);
-  }
-}

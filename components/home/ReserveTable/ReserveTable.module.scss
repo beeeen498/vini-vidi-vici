@@ -23,6 +23,11 @@
     filter: brightness(30%);
   }
 
+  .videoToggle {
+    bottom: 16px;
+    right: 16px;
+  }
+
   // title
   .sectionTitle {
     text-align: center;
@@ -64,7 +69,6 @@
       transition: border 0.2s;
 
       &:focus {
-        outline: none;
         border-color: var(--black);
         box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
       }
@@ -103,6 +107,10 @@
     font-weight: 600;
     z-index: 100;
     animation: slideUp 0.3s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
 
   @keyframes slideUp {

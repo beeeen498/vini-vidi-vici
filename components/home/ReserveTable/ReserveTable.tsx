@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { useHydrated } from "@/hooks/useHydrated";
 import LazyVideo from "@/components/global/LazyVideo/LazyVideo";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import styles from "./ReserveTable.module.scss";
 
 const ReserveTable = () => {
+  const hydrated = useHydrated();
   const [selectedParty, setSelectedParty] = useState<string | null>(null);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
@@ -55,6 +57,7 @@ const ReserveTable = () => {
       <LazyVideo
         src="/videos/Reserve/date.mp4"
         className={styles.reserveVideo}
+        toggleClassName={styles.videoToggle}
       />
 
       {/* title */}
@@ -87,8 +90,11 @@ const ReserveTable = () => {
 
         {/* Date */}
         <div className={styles.formField}>
-          <label className={styles.formLabel}>Date</label>
+          <label htmlFor="reservationDate" className={styles.formLabel}>
+            Date
+          </label>
           <DatePicker
+            id="reservationDate"
             selected={selectedDate}
             onChange={(date: Date | null) => setSelectedDate(date)}
             minDate={new Date()}
@@ -143,18 +149,17 @@ const ReserveTable = () => {
         </div>
 
         <div className={styles.formActions}>
-          <button type="submit" className={styles.submitButton}>
+          <button type="submit" className={styles.submitButton} disabled={!hydrated}>
             Reserve Table
           </button>
         </div>
       </form>
 
-      {/* toast */}
-      {showToast && (
-        <div className={styles.toast}>
-          Reservation confirmed! We look forward to seeing you.
-        </div>
-      )}
+      {/* toast: the status area is always on the page so screen readers
+          announce the message when it appears */}
+      <div role="status" className={showToast ? styles.toast : "visuallyHidden"}>
+        {showToast && "Reservation confirmed! We look forward to seeing you."}
+      </div>
     </section>
   );
 };

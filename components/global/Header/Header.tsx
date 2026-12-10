@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "../Nav/Nav";
+import { scrollBehavior } from "@/lib/motion";
 import styles from "./Header.module.scss";
 
 const Header = () => {
@@ -23,11 +24,11 @@ const Header = () => {
         onClick={(e) => {
           if (pathname === "/") {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
           }
         }}
       >
-        <Image className={styles.logo} src="/images/logo.png" alt="logo" width={120} height={30} style={{ objectFit: "contain" }} />
+        <Image className={styles.logo} src="/images/logo.png" alt="Veni Vidi Vici home" width={120} height={30} style={{ objectFit: "contain" }} />
       </Link>
       <Nav />
     </header>

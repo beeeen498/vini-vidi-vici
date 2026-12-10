@@ -14,6 +14,10 @@
 
 html[data-scroll-behavior="smooth"] {
   scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
 }
 
 // class set by lib/hashNavigation.ts (keep the name in sync)
@@ -59,6 +63,35 @@ button {
   transition: all 0.2s ease;
 
   &:hover {
+    background-color: var(--gold);
+  }
+}
+
+// Keyboard focus: a gold ring with a dark edge, visible on light and dark
+// backgrounds. Only shows for keyboard use (:focus-visible), not mouse clicks.
+// !important on purpose: a focus indicator must never be switched off by a
+// component style (several use `all: unset`, which removes outlines).
+:focus-visible {
+  outline: 2px solid var(--gold) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px var(--black) !important;
+}
+
+// a link that looks like the site's buttons
+.buttonLink {
+  box-sizing: content-box; // same sizing as buttons (they use `all: unset`)
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background-color: var(--white);
+  text-align: center;
+  color: var(--black);
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
     background-color: var(--gold);
   }
 }

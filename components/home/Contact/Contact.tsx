@@ -2,13 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useHydrated } from "@/hooks/useHydrated";
 import gsap from "gsap";
 import LazyVideo from "@/components/global/LazyVideo/LazyVideo";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 import styles from "./Contact.module.scss";
+import { prefersReducedMotion } from "@/lib/motion";
 
 const Contact = () => {
+  const hydrated = useHydrated();
   const [isClicked, setIsClicked] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -20,6 +23,13 @@ const Contact = () => {
     email: "",
     message: "",
   });
+
+  // links a field to its error message, so screen readers read the error
+  // when the field gets focus
+  const errorProps = (field: keyof typeof errors) =>
+    errors[field]
+      ? { "aria-invalid": true, "aria-describedby": `contact-${field}-error` }
+      : {};
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -60,7 +70,9 @@ const Contact = () => {
   const leftLeafRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
-    if (!rightLeafRef.current || !leftLeafRef.current) return;
+    // with Reduce motion on, the leaves don't move on scroll
+    if (!rightLeafRef.current || !leftLeafRef.current || prefersReducedMotion())
+      return;
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -90,6 +102,7 @@ const Contact = () => {
           <LazyVideo
             src="/videos/Contact/pizza.mp4"
             className={styles.contactVideo}
+            toggleClassName={styles.videoToggle}
           />
           <div className={styles.videoLines}>
             <div className={`${styles.line} ${styles.line1}`} />
@@ -109,7 +122,12 @@ const Contact = () => {
           </div>
 
           <div className={styles.contactUsInputs}>
+            <label htmlFor="contact-name" className="visuallyHidden">
+              Full name
+            </label>
             <input
+              id="contact-name"
+              {...errorProps("name")}
               className={styles.contactUsInput}
               type="text"
               name="name"
@@ -119,10 +137,17 @@ const Contact = () => {
               onChange={handleChange}
             />
             {errors.name && (
-              <span className={styles.errorMsg}>{errors.name}</span>
+              <span id="contact-name-error" className={styles.errorMsg}>
+                {errors.name}
+              </span>
             )}
 
+            <label htmlFor="contact-email" className="visuallyHidden">
+              Email
+            </label>
             <input
+              id="contact-email"
+              {...errorProps("email")}
               className={styles.contactUsInput}
               type="email"
               name="email"
@@ -131,10 +156,17 @@ const Contact = () => {
               onChange={handleChange}
             />
             {errors.email && (
-              <span className={styles.errorMsg}>{errors.email}</span>
+              <span id="contact-email-error" className={styles.errorMsg}>
+                {errors.email}
+              </span>
             )}
 
+            <label htmlFor="contact-message" className="visuallyHidden">
+              Message
+            </label>
             <textarea
+              id="contact-message"
+              {...errorProps("message")}
               name="message"
               placeholder="How can we help?"
               className={`${styles.contactUsInput} ${styles.contactUsTextarea}`}
@@ -142,7 +174,9 @@ const Contact = () => {
               onChange={handleChange}
             />
             {errors.message && (
-              <span className={styles.errorMsg}>{errors.message}</span>
+              <span id="contact-message-error" className={styles.errorMsg}>
+                {errors.message}
+              </span>
             )}
 
             <button
@@ -150,6 +184,7 @@ const Contact = () => {
                 isClicked ? styles.sendButtonClicked : styles.sendButton
               }`}
               type="submit"
+              disabled={!hydrated}
             >
               {isClicked ? "SENT!" : "SEND"}
             </button>
@@ -163,7 +198,7 @@ const Contact = () => {
           ref={rightLeafRef}
           className={styles.rightLeaf}
           src="/images/Contact/right-leaf.png"
-          alt="leaf"
+          alt=""
           width={100}
           height={220}
           style={{ objectFit: "contain", width: "auto", height: "auto" }}
@@ -172,7 +207,7 @@ const Contact = () => {
           ref={leftLeafRef}
           className={styles.leftLeaf}
           src="/images/Contact/left-leaf.png"
-          alt="leaf"
+          alt=""
           width={100}
           height={200}
           style={{ objectFit: "contain", width: "auto", height: "auto" }}

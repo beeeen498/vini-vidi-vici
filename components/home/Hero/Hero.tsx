@@ -9,6 +9,7 @@ import Link from "next/link";
 import styles from "./Hero.module.scss";
 import SocialsIcons from "@/components/global/SocialsIcons/SocialsIcons";
 import { revealPage } from "@/lib/hashNavigation";
+import { prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -44,36 +45,46 @@ const Hero = () => {
       const video = videoRef.current!;
       const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
-      // --- split text ---
-      const split = new SplitText(headingRef.current!, {
-        type: "chars, words",
-      });
+      // --- text reveal (skipped with Reduce motion on: text just appears) ---
       const subtitleElements = document.querySelectorAll(`.${styles.subtitle}`);
-      const paragraphSplit = new SplitText(subtitleElements, { type: "lines" });
-
       gsap.set([headingRef.current, ...subtitleElements], {
         visibility: "visible",
       });
-      gsap.set(split.chars, { yPercent: 100, opacity: 0 });
-      gsap.set(paragraphSplit.lines, { yPercent: 100, opacity: 0 });
 
-      gsap.to(split.chars, {
-        yPercent: 0,
-        opacity: 1,
-        duration: 1.8,
-        ease: "expo.out",
-        stagger: 0.06,
-      });
-      gsap.to(paragraphSplit.lines, {
-        yPercent: 0,
-        opacity: 1,
-        duration: 1.8,
-        ease: "expo.out",
-        stagger: 0.06,
-        delay: 1,
-      });
+      if (!prefersReducedMotion()) {
+        const split = new SplitText(headingRef.current!, {
+          type: "chars, words",
+        });
+        const paragraphSplit = new SplitText(subtitleElements, {
+          type: "lines",
+          // lines keep whole words, so screen readers can read them as normal
+          // text ("auto" would put a not-allowed aria-label on the <p>)
+          aria: "none",
+        });
+
+        gsap.set(split.chars, { yPercent: 100, opacity: 0 });
+        gsap.set(paragraphSplit.lines, { yPercent: 100, opacity: 0 });
+
+        gsap.to(split.chars, {
+          yPercent: 0,
+          opacity: 1,
+          duration: 1.8,
+          ease: "expo.out",
+          stagger: 0.06,
+        });
+        gsap.to(paragraphSplit.lines, {
+          yPercent: 0,
+          opacity: 1,
+          duration: 1.8,
+          ease: "expo.out",
+          stagger: 0.06,
+          delay: 1,
+        });
+      }
 
       // --- video scrub on scroll ---
+      // kept with Reduce motion on: it only moves while the visitor scrolls
+      // (docs/decisions/0001-reduced-motion-keeps-hero-scroll.md)
       video.pause();
       video.currentTime = 0;
       const endValue = isMobile ? "120% top" : "bottom top";
@@ -160,9 +171,9 @@ const Hero = () => {
               ingredients, bold flavors, and authentic recipes — designed to
               conquer your taste buds.
             </p>
-            <button>
-              <Link href="/menu">our menu</Link>
-            </button>
+            <Link href="/menu" className={`buttonLink ${styles.menuLink}`}>
+              our menu
+            </Link>
           </div>
         </div>
       </div>

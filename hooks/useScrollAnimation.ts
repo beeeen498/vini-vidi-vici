@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,7 +21,8 @@ const useScrollAnimation = <T extends HTMLElement>({
   const ref = useRef<T>(null);
 
   useEffect(() => {
-    if (!ref.current) return;
+    // with Reduce motion on, elements simply stay in their final place
+    if (!ref.current || prefersReducedMotion()) return;
 
     // pick what to animate — the element or its children
     const target = animateChildren ? ref.current.children : ref.current;

@@ -2,6 +2,14 @@
 
 Bugs we hit: symptom, error, cause, fix, lesson. Newest first.
 
+## 2026-12-10 — Focus escaped the mobile menu in Safari only
+
+- **Symptom:** Tab moved focus out of the open mobile menu in WebKit; Chrome and Firefox were fine.
+- **Error:** `expect(focusIsInsideNav).toBe(true)`, received `false` (WebKit only).
+- **Cause:** the focus trap only stepped in at the first and last item and let the browser handle the Tabs in between. Safari's Tab skips links by default, so from the first link it jumped past the others, out of the menu.
+- **Fix:** `useFocusTrap` moves focus itself on every Tab while open, wrapping at both ends.
+- **Lesson:** keyboard behaviour differs between browsers; run keyboard tests in WebKit too, and don't rely on the browser's own Tab order inside a trap.
+
 ## 2026-12-10 — Blank page after Cmd/Ctrl-click, or when the hero video fails
 
 - **Symptom:** (1) Cmd/Ctrl-click on "About Us" on /menu opened a new tab but left the current page blank. (2) On the home page, Cmd/Ctrl-click opened no new tab at all. (3) If the hero video never loaded, going to a section from /menu left the page blank forever.
@@ -47,3 +55,13 @@ Bugs we hit: symptom, error, cause, fix, lesson. Newest first.
 - **Cause:** `key={pathname + Date.now()}` in `app/page.tsx` gave the page a new key on every render, so React threw it away and rebuilt it (probably a workaround to restart GSAP animations).
 - **Fix:** removed the key; `useGSAP` already cleans up and rebuilds animations. A round-trip test (home → menu → back) guards it.
 - **Lesson:** render code must give the same result every time; let the animation library's cleanup do its job instead of forcing a remount.
+
+## 2026-12-10 — Clicking Send while the page loads reloads it
+
+- **Symptom:** a contact form test sometimes failed in Firefox (4 of 25 runs): after clicking Send, no error messages appeared.
+- **Error:** `expect(locator).toHaveAttribute(expected) failed — Expected: "true", Received: ""` (`aria-invalid` missing).
+- **Cause (two):**
+  1. Real bug: before React has started (hydrated), the submit button is plain HTML, so a click or Enter submits the form natively and reloads the page, wiping what the visitor typed. Same for the reservation form. Proven by holding the page's scripts back in a test: the page reloaded every time.
+  2. Test timing: the hero sets up its scroll section a moment after load, shifting the page; logging click targets showed the click sometimes landed on the form area instead of the moved button.
+- **Fix:** submit buttons stay `disabled` until React runs (`hooks/useHydrated.ts`, `useSyncExternalStore`); a disabled default button also blocks Enter. Test: `tests/early-submit.spec.ts`. The form test now clicks again if a click misses (`clickSend` in `tests/forms-a11y.spec.ts`).
+- **Lesson:** a flaky test can hide both a real bug and a test problem: find out where each failure comes from (here, a reload marker and a click-target log) before changing the test.

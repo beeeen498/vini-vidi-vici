@@ -74,14 +74,23 @@
       opacity: 0;
       max-height: 0;
       overflow: hidden;
+      // closed: also skipped by Tab and screen readers, once the fade-out ends
+      visibility: hidden;
       transition:
         opacity 0.5s,
-        max-height 0.5s;
+        max-height 0.5s,
+        visibility 0s 0.5s;
     }
 
     .subCategories.show {
       opacity: 1;
       max-height: 100px; // enough for 1 row
+      // open: reachable at once
+      visibility: visible;
+      transition:
+        opacity 0.5s,
+        max-height 0.5s,
+        visibility 0s;
     }
 
     .subCategoryItem {

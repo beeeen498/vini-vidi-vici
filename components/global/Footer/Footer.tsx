@@ -24,7 +24,7 @@ const Footer = () => {
         <div className={styles.footerMiddle}>
           <Image
             src="/images/logo.png"
-            alt="logo"
+            alt="Veni Vidi Vici"
             width={120}
             height={50}
             style={{ objectFit: "contain" }}
