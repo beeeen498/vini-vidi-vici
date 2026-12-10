@@ -199,18 +199,20 @@ const Contact = () => {
           className={styles.rightLeaf}
           src="/images/Contact/right-leaf.png"
           alt=""
-          width={100}
-          height={220}
-          style={{ objectFit: "contain", width: "auto", height: "auto" }}
+          width={128}
+          height={140}
+          // overrides the CSS height so the leaf keeps its shape (as before)
+          style={{ height: "auto" }}
         />
         <Image
           ref={leftLeafRef}
           className={styles.leftLeaf}
           src="/images/Contact/left-leaf.png"
           alt=""
-          width={100}
-          height={200}
-          style={{ objectFit: "contain", width: "auto", height: "auto" }}
+          width={128}
+          height={117}
+          // overrides the CSS height so the leaf keeps its shape (as before)
+          style={{ height: "auto" }}
         />
       </div>
     </section>

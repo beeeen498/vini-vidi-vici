@@ -2,6 +2,11 @@
 
 Short dated notes: what changed, which files, why. Newest first.
 
+## 2026-12-10 — #3 speed (branch `perf/assets`)
+
+- **Measuring** (`scripts/lighthouse.mjs`): median of 3 Lighthouse runs for `/` and `/menu`, phone and desktop. Before numbers are in #3.
+- **Pre-resized images** (`scripts/resize-images.mjs`, `next.config.ts`, `.vercelignore`, ADR 0002): originals moved to `source-images/` (not deployed); the script writes 2x-display-size copies into `public/images` (68.6 MB → 2.3 MB, none over 400 KB) and Next.js on-the-fly resizing is off. Contact leaves got an explicit size (see DEBUG). All 216 images' on-screen sizes match `main`. `sharp` is now a pinned dev dependency. Test: `tests/images-load.spec.ts`.
+
 ## 2026-12-10 — Accessibility (issue #2, PR #8)
 
 - **axe accessibility scan** (`tests/accessibility.spec.ts`, dev dependency `@axe-core/playwright`): scans `/` and `/menu` at desktop and phone size against WCAG 2.1 A/AA, after scrolling so lazy sections render. Baseline: menu passes; home has 4 problems (nested button/link, `<div>` inside `<ul>` in the featured lists, SplitText's `aria-label` on a `<p>`).

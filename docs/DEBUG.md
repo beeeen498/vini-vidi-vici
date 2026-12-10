@@ -65,3 +65,11 @@ Bugs we hit: symptom, error, cause, fix, lesson. Newest first.
   2. Test timing: the hero sets up its scroll section a moment after load, shifting the page; logging click targets showed the click sometimes landed on the form area instead of the moved button.
 - **Fix:** submit buttons stay `disabled` until React runs (`hooks/useHydrated.ts`, `useSyncExternalStore`); a disabled default button also blocks Enter. Test: `tests/early-submit.spec.ts`. The form test now clicks again if a click misses (`clickSend` in `tests/forms-a11y.spec.ts`).
 - **Lesson:** a flaky test can hide both a real bug and a test problem: find out where each failure comes from (here, a reload marker and a click-target log) before changing the test.
+
+## 2026-12-10 — Leaves doubled in size after pre-resizing images
+
+- **Symptom:** on the before/after screenshots, the Contact section's leaves were about twice as big.
+- **Error:** none; caught on screenshots before committing.
+- **Cause:** the leaves had `width: auto; height: auto`, so they showed at the pixel size of the file received. Next.js's resizer happened to send a 128 px file; the pre-resized file was 380 px. Their CSS heights (150/100/80 px) were never used, because the inline `height: auto` overrode them.
+- **Fix:** an explicit `width={128}` (the size measured on `main`) plus `height: auto`, and 256 px files (2x). A script compared all 216 images' on-screen sizes against `main` at 4 widths: 0 differences.
+- **Lesson:** a size that comes "from the file" is a hidden dependency. When the files change, compare rendered sizes, not just "does it load".
