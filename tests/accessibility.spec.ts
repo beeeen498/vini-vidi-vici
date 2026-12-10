@@ -20,7 +20,7 @@ async function revealWholePage(page: Page) {
 }
 
 for (const [sizeName, viewport] of Object.entries(sizes)) {
-  for (const path of ["/", "/menu"]) {
+  for (const path of ["/", "/menu", "/credits", "/this-page-does-not-exist"]) {
     test(`no accessibility violations on ${path} (${sizeName})`, async ({
       page,
     }) => {
