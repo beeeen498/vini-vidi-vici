@@ -2,6 +2,10 @@
 
 Short dated notes: what changed, which files, why. Newest first.
 
+## 2026-12-11 — #6 new site address (branch `chore/new-site-address`)
+
+- The site's address is now `veni-vidi-vici-restaurant.vercel.app` (added by the owner in Vercel; the old `vini-vidi-vici.vercel.app` forwards to it). Changed in `config/siteConfig.ts` (sitemap, robots, link previews, search data) and README; GitHub homepage link updated.
+
 ## 2026-12-11 — #12 form jump (branch `fix/hero-pin-shift`)
 
 - **Contact form no longer jumps** (`Contact.module.scss`): the real cause was the Contact video's placeholder box, not the hero (see DEBUG.md). The video has its aspect ratio from the first paint; new test `tests/contact-layout.spec.ts`; click retries removed from `forms-a11y` and `contact-form` tests. Loaded Contact section pixel-identical to main (3 widths, Chromium and Firefox).
