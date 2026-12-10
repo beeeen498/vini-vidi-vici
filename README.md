@@ -2,7 +2,7 @@
 
 A website for a fictional Italian restaurant, built as a frontend portfolio piece: a scroll-driven video hero, animated sections and a responsive layout, with a focus on performance, accessibility and tests.
 
-**Live site:** [vini-vidi-vici.vercel.app](https://vini-vidi-vici.vercel.app)
+**Live site:** [veni-vidi-vici-restaurant.vercel.app](https://veni-vidi-vici-restaurant.vercel.app)
 
 ![Scrolling the hero: the title rises in, then scrolling pours the wine and reveals the drinks](./screenshots/hero-scroll.gif)
 
@@ -117,7 +117,7 @@ Before a pull request: lint, type check, unit tests and build must pass. CI (`.g
 
 ## Credits
 
-Image and video credits are listed on the [credits page](https://vini-vidi-vici.vercel.app/credits).
+Image and video credits are listed on the [credits page](https://veni-vidi-vici-restaurant.vercel.app/credits).
 
 ## License
 
