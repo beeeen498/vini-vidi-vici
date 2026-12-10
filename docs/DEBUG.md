@@ -97,3 +97,11 @@ Bugs we hit: symptom, error, cause, fix, lesson. Newest first.
 - **Cause:** not the hero (measured: page height and positions don't change when the pin is built). The Contact video loads only when scrolled near; until then the browser doesn't know its shape and draws a placeholder box (1344x672 in Firefox/WebKit, 300 wide in Chromium). When the video arrived, the box shrank to 378x672 and the form beside it moved ~100 px, right after the visitor scrolled there.
 - **Fix:** `aspect-ratio: 1280 / 2276` on the video (`Contact.module.scss`), so its box is right from the first paint. `tests/contact-layout.spec.ts` checks the form never moves while the video loads (fails without the fix in Firefox and WebKit). The click retries in the form tests are gone (280/280 runs pass on 5 browsers).
 - **Lesson:** measure before fixing what an old comment says. A video (or image) without a known shape resizes when it loads; give it width/height or an aspect ratio. Remaining, by design: Firefox swaps in the real font ~0.3 s after load, which resizes the form once before anyone can reach it.
+
+## 2026-12-11 — CI job stuck downloading the Safari test browser
+
+- **Symptom:** on PR #16 every check passed except `e2e (webkit)`, which stayed "pending" and blocked the merge.
+- **Error:** none; the job log showed "Install the browser" running for 9+ minutes with no output (usually ~1 min).
+- **Cause:** a stuck download on GitHub's runner, not our code. The step had no limit of its own, so only the 30-minute job limit would have stopped it.
+- **Fix:** cancelled the run and re-ran the failed job (passed in 3.7 min). Then `timeout-minutes: 5` on the install step, so a hang fails fast and can be re-run.
+- **Lesson:** "pending" can mean stuck; open the job and look at which step is running and for how long. Give network steps in CI their own short time limit.
