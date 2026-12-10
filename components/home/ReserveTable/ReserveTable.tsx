@@ -2,15 +2,11 @@
 
 import { useState } from "react";
 import { useHydrated } from "@/hooks/useHydrated";
+import { isTimeInPast, RESERVATION_TIMES } from "@/lib/reservation";
 import LazyVideo from "@/components/global/LazyVideo/LazyVideo";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import styles from "./ReserveTable.module.scss";
-
-// times a table can be booked; today's past times are disabled
-const RESERVATION_TIMES = [
-  "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00",
-];
 
 const ReserveTable = () => {
   const hydrated = useHydrated();
@@ -22,24 +18,8 @@ const ReserveTable = () => {
   const isFormValid =
     selectedParty !== null && selectedDate !== null && selectedTime !== null;
 
-  const isTimeDisabled = (time: string) => {
-    if (!selectedDate) return false;
-
-    const today = new Date();
-    const isToday =
-      selectedDate.getFullYear() === today.getFullYear() &&
-      selectedDate.getMonth() === today.getMonth() &&
-      selectedDate.getDate() === today.getDate();
-
-    if (!isToday) return false;
-
-    // compare the time option against current time
-    const [hours, minutes] = time.split(":").map(Number);
-    const now = today.getHours() * 60 + today.getMinutes();
-    const optionTime = hours * 60 + minutes;
-
-    return optionTime <= now;
-  };
+  // today's past times can't be booked
+  const isTimeDisabled = (time: string) => isTimeInPast(time, selectedDate, new Date());
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
