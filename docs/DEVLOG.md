@@ -11,6 +11,7 @@ Short dated notes: what changed, which files, why. Newest first.
 - **README** "Testing" section rewritten (both kinds of tests, commands, CI).
 - **First CI run**: checks 39 s, then the 5 browser jobs side by side (1.7–3.3 min), about 4 min in all.
 - **Code review fixes**: on `main` every merge keeps its CI result (only pull-request runs cancel older ones); the `test` job doesn't run when the whole run is cancelled; `ContactErrors` is its own type; the phone-menu helper waits for the header first. The page shift the form tests work around (hero pin set-up after load) is now issue #12.
+- **`main` protected** (GitHub settings, not in the code): merging needs the `test` check to pass (the owner can still bypass explicitly), no force-push or deletion; "Allow auto-merge" is on. Checked: PR #11 showed BLOCKED while CI ran, CLEAN after it passed. From now on: `gh pr merge --auto --merge` after approval.
 
 ## 2026-12-10 — #4 clean-up (PR #10)
 
