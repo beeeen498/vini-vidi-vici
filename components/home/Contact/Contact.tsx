@@ -7,6 +7,7 @@ import LazyVideo from "@/components/global/LazyVideo/LazyVideo";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 import styles from "./Contact.module.scss";
+import { prefersReducedMotion } from "@/lib/motion";
 
 const Contact = () => {
   const [isClicked, setIsClicked] = useState(false);
@@ -60,7 +61,9 @@ const Contact = () => {
   const leftLeafRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
-    if (!rightLeafRef.current || !leftLeafRef.current) return;
+    // with Reduce motion on, the leaves don't move on scroll
+    if (!rightLeafRef.current || !leftLeafRef.current || prefersReducedMotion())
+      return;
 
     const tl = gsap.timeline({
       scrollTrigger: {

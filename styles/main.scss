@@ -14,6 +14,10 @@
 
 html[data-scroll-behavior="smooth"] {
   scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
 }
 
 // class set by lib/hashNavigation.ts (keep the name in sync)

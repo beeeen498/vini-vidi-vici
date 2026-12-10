@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { hidePageUntilHashScroll, isNewTabClick } from "@/lib/hashNavigation";
+import { scrollBehavior } from "@/lib/motion";
 import styles from "./Nav.module.scss";
 
 const Nav = () => {
@@ -19,7 +20,7 @@ const Nav = () => {
     setIsOpen(false);
     if (pathname === "/") {
       e.preventDefault();
-      document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById(hash)?.scrollIntoView({ behavior: scrollBehavior() });
     } else {
       hidePageUntilHashScroll();
     }

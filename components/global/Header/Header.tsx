@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "../Nav/Nav";
+import { scrollBehavior } from "@/lib/motion";
 import styles from "./Header.module.scss";
 
 const Header = () => {
@@ -23,7 +24,7 @@ const Header = () => {
         onClick={(e) => {
           if (pathname === "/") {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
           }
         }}
       >

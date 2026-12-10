@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import useScrollAnimation from "@/hooks/useScrollAnimation";
+import { scrollBehavior } from "@/lib/motion";
 import styles from "./About.module.scss";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -38,7 +39,7 @@ const About = () => {
             onClick={() =>
               document
                 .getElementById("reserve")
-                ?.scrollIntoView({ behavior: "smooth" })
+                ?.scrollIntoView({ behavior: scrollBehavior() })
             }
           >
             reserve table

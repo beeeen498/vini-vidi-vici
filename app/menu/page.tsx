@@ -8,6 +8,7 @@ import FoodItemCard from "@/components/menu/FoodItemCard/FoodItemCard";
 import DrinkItemCard from "@/components/menu/DrinkItemCard/DrinkItemCard";
 import menuData from "@/components/menu/data/menuData";
 import Image from "next/image";
+import { scrollBehavior } from "@/lib/motion";
 import { FaArrowAltCircleUp } from "react-icons/fa";
 
 export default function Menu() {
@@ -47,7 +48,7 @@ export default function Menu() {
       {/* back to top progress ring */}
       <div
         className={`${styles.progressRing} ${showArrow ? styles.show : ""}`}
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
       >
         <svg viewBox="-2 -2 60 60" width="56" height="56">
           {/* background circle */}

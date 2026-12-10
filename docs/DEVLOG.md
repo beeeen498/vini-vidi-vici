@@ -6,6 +6,7 @@ Short dated notes: what changed, which files, why. Newest first.
 
 - **axe accessibility scan** (`tests/accessibility.spec.ts`, dev dependency `@axe-core/playwright`): scans `/` and `/menu` at desktop and phone size against WCAG 2.1 A/AA, after scrolling so lazy sections render. Baseline: menu passes; home has 4 problems (nested button/link, `<div>` inside `<ul>` in the featured lists, SplitText's `aria-label` on a `<p>`).
 - **Fixed the 4 axe problems on the home page**: hero "our menu" is one link styled as a button (new shared `.buttonLink` in `main.scss`, also used by the 404 page instead of `.homeLink`); featured lists have `<li>` directly in `<ul>`; the hero paragraph's SplitText uses `aria: "none"` (lines keep whole words, so screen readers read the text normally). Layout checked: 0 differing pixels vs main at desktop, tablet and phone.
+- **Reduced motion** (`lib/motion.ts`, `Hero.tsx`, `useScrollAnimation.ts`, `Contact.tsx`, `main.scss`, 5 components with scroll calls): with "Reduce motion" on, no title split, slide-ins, leaf parallax or smooth scrolling; the hero's scroll-driven video stays (decision: `docs/decisions/0001-reduced-motion-keeps-hero-scroll.md`). Tests: `tests/reduced-motion.spec.ts`.
 
 ## 2026-12-10 — First-impression fixes (issue #1, PR #7)
 

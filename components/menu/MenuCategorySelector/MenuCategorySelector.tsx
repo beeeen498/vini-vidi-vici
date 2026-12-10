@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import styles from "./MenuCategorySelector.module.scss";
 import menuData from "@/components/menu/data/menuData";
+import { scrollBehavior } from "@/lib/motion";
 
 const MenuCategorySelector = () => {
   const [selectedCategory, setSelectedCategory] = useState("Appetizers");
@@ -25,7 +26,7 @@ const MenuCategorySelector = () => {
   const handleClick = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      el.scrollIntoView({ behavior: scrollBehavior() });
       setSelectedCategory(id);
       setDrinksExpanded(false);
     }
