@@ -2,6 +2,14 @@
 
 Bugs we hit: symptom, error, cause, fix, lesson. Newest first.
 
+## 2026-12-10 — Focus escaped the mobile menu in Safari only
+
+- **Symptom:** Tab moved focus out of the open mobile menu in WebKit; Chrome and Firefox were fine.
+- **Error:** `expect(focusIsInsideNav).toBe(true)`, received `false` (WebKit only).
+- **Cause:** the focus trap only stepped in at the first and last item and let the browser handle the Tabs in between. Safari's Tab skips links by default, so from the first link it jumped past the others, out of the menu.
+- **Fix:** `useFocusTrap` moves focus itself on every Tab while open, wrapping at both ends.
+- **Lesson:** keyboard behaviour differs between browsers; run keyboard tests in WebKit too, and don't rely on the browser's own Tab order inside a trap.
+
 ## 2026-12-10 — Blank page after Cmd/Ctrl-click, or when the hero video fails
 
 - **Symptom:** (1) Cmd/Ctrl-click on "About Us" on /menu opened a new tab but left the current page blank. (2) On the home page, Cmd/Ctrl-click opened no new tab at all. (3) If the hero video never loaded, going to a section from /menu left the page blank forever.

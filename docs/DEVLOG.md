@@ -8,6 +8,7 @@ Short dated notes: what changed, which files, why. Newest first.
 - **Fixed the 4 axe problems on the home page**: hero "our menu" is one link styled as a button (new shared `.buttonLink` in `main.scss`, also used by the 404 page instead of `.homeLink`); featured lists have `<li>` directly in `<ul>`; the hero paragraph's SplitText uses `aria: "none"` (lines keep whole words, so screen readers read the text normally). Layout checked: 0 differing pixels vs main at desktop, tablet and phone.
 - **Reduced motion** (`lib/motion.ts`, `Hero.tsx`, `useScrollAnimation.ts`, `Contact.tsx`, `main.scss`, 5 components with scroll calls): with "Reduce motion" on, no title split, slide-ins, leaf parallax or smooth scrolling; the hero's scroll-driven video stays (decision: `docs/decisions/0001-reduced-motion-keeps-hero-scroll.md`). Tests: `tests/reduced-motion.spec.ts`.
 - **Visible keyboard focus** (`styles/main.scss`, `ReserveTable.module.scss`): one site-wide `:focus-visible` ring (gold with a dark edge, readable on light and dark backgrounds; `!important` so `all: unset` component styles can't remove it); removed `outline: none` from the reservation fields. Mouse clicks show no ring. Tests: `tests/focus.spec.ts`.
+- **Mobile menu keyboard support** (`hooks/useFocusTrap.ts`, `Nav.tsx`): shared hook for menus/pop-ups (focus moves in, Tab/Shift+Tab loop, Escape closes, focus returns). Hamburger has `aria-expanded`, `aria-controls` and an "Open menu"/"Close menu" label. Tests: `tests/mobile-menu.spec.ts`.
 
 ## 2026-12-10 — First-impression fixes (issue #1, PR #7)
 

@@ -1,16 +1,27 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { hidePageUntilHashScroll, isNewTabClick } from "@/lib/hashNavigation";
 import { scrollBehavior } from "@/lib/motion";
+import useFocusTrap from "@/hooks/useFocusTrap";
 import styles from "./Nav.module.scss";
 
 const Nav = () => {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+
+  // mobile menu: focus moves in, stays in, Escape closes, focus returns
+  useFocusTrap({
+    isOpen,
+    onClose: () => setIsOpen(false),
+    containerRef: navRef,
+    initialFocusRef: firstLinkRef,
+  });
 
   // on home: smooth scroll. From another page: hide the page until the hero's
   // scroll pin is built; Hero then jumps to the #hash and shows the page again.
@@ -42,18 +53,23 @@ const Nav = () => {
   }, [isOpen]);
 
   return (
-    <nav className={styles.nav}>
+    <nav className={styles.nav} ref={navRef}>
       <button
         className={styles.hamburger}
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Toggle menu"
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isOpen}
+        aria-controls="nav-links"
       >
         {isOpen ? <HiX size={28} /> : <HiMenuAlt3 size={28} />}
       </button>
 
-      <ul className={`${styles.navList} ${isOpen ? styles.open : ""}`}>
+      <ul
+        id="nav-links"
+        className={`${styles.navList} ${isOpen ? styles.open : ""}`}
+      >
         <li className={styles.navListItem}>
-          <Link href="/menu" onClick={() => setIsOpen(false)}>
+          <Link href="/menu" ref={firstLinkRef} onClick={() => setIsOpen(false)}>
             Menu
           </Link>
         </li>
