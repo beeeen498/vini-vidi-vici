@@ -9,6 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 import styles from "./Contact.module.scss";
 import { prefersReducedMotion } from "@/lib/motion";
+import { validateContactForm, hasErrors, type ContactErrors } from "@/lib/contactForm";
 
 const Contact = () => {
   const hydrated = useHydrated();
@@ -18,7 +19,7 @@ const Contact = () => {
     email: "",
     message: "",
   });
-  const [errors, setErrors] = useState({
+  const [errors, setErrors] = useState<ContactErrors>({
     name: "",
     email: "",
     message: "",
@@ -43,16 +44,11 @@ const Contact = () => {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    const newErrors = { name: "", email: "", message: "" };
-
-    if (!formData.name.trim()) newErrors.name = "Please enter your name";
-    if (!formData.email.trim()) newErrors.email = "Please enter your email";
-    if (!formData.message.trim()) newErrors.message = "Please enter a message";
-
+    const newErrors = validateContactForm(formData);
     setErrors(newErrors);
 
     // if any errors, stop
-    if (newErrors.name || newErrors.email || newErrors.message) return;
+    if (hasErrors(newErrors)) return;
 
     setIsClicked(true);
 
@@ -112,7 +108,8 @@ const Contact = () => {
         </div>
 
         {/* form */}
-        <form className={styles.contactUsForm} onSubmit={handleSubmit}>
+        {/* noValidate: our own checks show the messages, linked to each field */}
+        <form className={styles.contactUsForm} onSubmit={handleSubmit} noValidate>
           <div className={styles.contactUsHeading}>
             <h2>Get in Touch</h2>
             <p>

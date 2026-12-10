@@ -2,7 +2,18 @@
 
 Short dated notes: what changed, which files, why. Newest first.
 
-## 2026-12-10 — #4 clean-up (branch `refactor/cleanup`)
+## 2026-12-10 — #5 tests and CI (branch `test/unit-and-ci`)
+
+- **Unit tests with Vitest** (`vitest.config.ts`, `npm test`): plain logic in `lib/` with tests next to it. `lib/reservation.ts` holds the booking rule ("today's past times can't be booked", taking `now` as an argument) and the time list; 6 tests, checked to fail when the rule is broken on purpose.
+- **Contact form checks** (`lib/contactForm.ts`, `Contact.tsx`): validation moved out of the component and now rejects badly formed emails; the form uses `noValidate`, so the site's own messages (linked to each field) show instead of the browser's popup. 12 unit tests + `tests/contact-form.spec.ts` (bad email, successful send).
+- **Phone browsers** (`playwright.config.ts`): `phone-chrome` (Pixel 7) and `phone-safari` (iPhone 13) run the visitor flows in `PHONE_FLOWS`. Navigation tests open the ☰ menu on phones, scroll without the mouse wheel (mobile WebKit has none) and skip Cmd/Ctrl-click there. Full suite: 347 passed on 5 browsers in 2.7 min locally.
+- **CI** (`.github/workflows/ci.yml`, was `playwright.yml`): a `checks` job (lint, type check, unit tests, build) runs first; then one e2e job per browser, side by side; a final `test` job passes only if all passed (the one check branch protection requires). Node 22; a newer push cancels the older run.
+- **README** "Testing" section rewritten (both kinds of tests, commands, CI).
+- **First CI run**: checks 39 s, then the 5 browser jobs side by side (1.7–3.3 min), about 4 min in all.
+- **Code review fixes**: on `main` every merge keeps its CI result (only pull-request runs cancel older ones); the `test` job doesn't run when the whole run is cancelled; `ContactErrors` is its own type; the phone-menu helper waits for the header first. The page shift the form tests work around (hero pin set-up after load) is now issue #12.
+- **`main` protected** (GitHub settings, not in the code): merging needs the `test` check to pass (the owner can still bypass explicitly), no force-push or deletion; "Allow auto-merge" is on. Checked: PR #11 showed BLOCKED while CI ran, CLEAN after it passed. From now on: `gh pr merge --auto --merge` after approval.
+
+## 2026-12-10 — #4 clean-up (PR #10)
 
 - **Unused code** (`About.tsx`, `featuredItemsList.ts`, `MenuCategorySelector.tsx`): removed what 4 lint warnings pointed at, plus a duplicate GSAP plugin registration in About.
 - **Leftovers** (`pnpm-workspace.yaml`, `postcss.config.mjs`, `package.json`): deleted an unfilled pnpm template (the project uses npm) and removed packages nothing imports: `framer-motion`, `react-responsive`, Tailwind and its PostCSS config.
