@@ -1,16 +1,6 @@
 import { test, expect, type Locator } from "@playwright/test";
 
-// The hero sets up its scroll section a moment after load, which shifts the
-// page; a click at that instant can miss the button. A missed click changes
-// nothing, so click again until the Email field shows its error.
-async function clickSend(form: Locator) {
-  await expect(async () => {
-    await form.getByRole("button", { name: "Send" }).click();
-    await expect(form.getByLabel("Email")).toHaveAttribute("aria-invalid", "true", {
-      timeout: 1000,
-    });
-  }).toPass({ timeout: 15000 });
-}
+const clickSend = (form: Locator) => form.getByRole("button", { name: "Send" }).click();
 
 test.describe("contact form", () => {
   test("every field has a label screen readers can read", async ({ page }) => {
