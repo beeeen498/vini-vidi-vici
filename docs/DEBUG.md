@@ -73,3 +73,11 @@ Bugs we hit: symptom, error, cause, fix, lesson. Newest first.
 - **Cause:** the leaves had `width: auto; height: auto`, so they showed at the pixel size of the file received. Next.js's resizer happened to send a 128 px file; the pre-resized file was 380 px. Their CSS heights (150/100/80 px) were never used, because the inline `height: auto` overrode them.
 - **Fix:** an explicit `width={128}` (the size measured on `main`) plus `height: auto`, and 256 px files (2x). A script compared all 216 images' on-screen sizes against `main` at 4 widths: 0 differences.
 - **Lesson:** a size that comes "from the file" is a hidden dependency. When the files change, compare rendered sizes, not just "does it load".
+
+## 2026-12-10 — Menu page jumped while loading
+
+- **Symptom:** Lighthouse scored the menu page 79/81 although it showed in under 1 s.
+- **Error:** none; Lighthouse "Cumulative Layout Shift" 0.34 (phone) / 0.42 (desktop), all from the drinks section.
+- **Cause:** `LazySection` rendered nothing for each food category until it came near the screen. The page started short and grew as categories filled in, pushing the drinks down. It also kept every dish out of the HTML.
+- **Fix:** removed `LazySection`; categories render directly. Photos still load lazily (`next/image` uses `loading="lazy"`). A test measures layout shift while scrolling (< 0.1) and checks every dish is in the HTML.
+- **Lesson:** "lazy" wrappers that render nothing have no height; reserve the space or let the browser lazy-load just the images.

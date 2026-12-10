@@ -1,4 +1,3 @@
-import LazySection from "@/components/menu/LazySection/LazySection";
 import styles from "./menu.module.scss";
 import MenuCategorySelector from "@/components/menu/MenuCategorySelector/MenuCategorySelector";
 import FoodItemCard from "@/components/menu/FoodItemCard/FoodItemCard";
@@ -36,7 +35,7 @@ export default function Menu() {
         {/* FOOD */}
         <div className={styles.menuItems}>
           {menuData.food.map((category) => (
-            <LazySection
+            <section
               key={category.id}
               id={category.id}
               className={styles.foodCategory}
@@ -62,7 +61,7 @@ export default function Menu() {
                   image={item.image}
                 />
               ))}
-            </LazySection>
+            </section>
           ))}
         </div>
 
