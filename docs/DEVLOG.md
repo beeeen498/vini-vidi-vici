@@ -7,6 +7,7 @@ Short dated notes: what changed, which files, why. Newest first.
 - **Unused code** (`About.tsx`, `featuredItemsList.ts`, `MenuCategorySelector.tsx`): removed what 4 lint warnings pointed at, plus a duplicate GSAP plugin registration in About.
 - **Leftovers** (`pnpm-workspace.yaml`, `postcss.config.mjs`, `package.json`): deleted an unfilled pnpm template (the project uses npm) and removed packages nothing imports: `framer-motion`, `react-responsive`, Tailwind and its PostCSS config.
 - **Small refactors**: removed Contact leaf heights that never applied (the inline `height: auto` wins); back-to-top ring uses `var(--gold)` through `currentColor`; simpler `TITLE_WORDS` in `Hero.tsx`. Contact and back-to-top checked pixel by pixel against main.
+- **Address and hours in one place** (`config/siteConfig.ts`, `Footer.tsx`, `StructuredData.tsx`): the search-engine data typed the address and hours again; both now read `siteConfig` (address split into street/city/country, hours as a list). Footer and data HTML identical to main. Test: `tests/site-info.spec.ts`.
 
 ## 2026-12-10 — #3 speed (PR #9)
 

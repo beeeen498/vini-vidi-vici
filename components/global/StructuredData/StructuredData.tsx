@@ -9,24 +9,16 @@ const StructuredData = () => {
     servesCuisine: "Italian",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "27 Via Roma",
-      addressLocality: "Tel Aviv",
-      addressCountry: "IL",
+      streetAddress: siteConfig.address.street,
+      addressLocality: siteConfig.address.city,
+      addressCountry: siteConfig.address.country,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-        opens: "12:00",
-        closes: "23:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Friday", "Saturday"],
-        opens: "12:00",
-        closes: "00:00",
-      },
-    ],
+    openingHoursSpecification: siteConfig.hours.map(({ days, opens, closes }) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: days,
+      opens,
+      closes,
+    })),
     priceRange: "$$",
   };
 

@@ -12,12 +12,12 @@ const Footer = () => {
         {/* left */}
         <div className={styles.footerLeft}>
           <h4>Opening Hours:</h4>
-          <p>
-            Sun-Thu: <span>{siteConfig.hours.sunThu}</span>
-          </p>
-          <p>
-            Fri-Sat: <span>{siteConfig.hours.friSat}</span>
-          </p>
+          {siteConfig.hours.map(({ label, opens, closes }) => (
+            <p key={label}>
+              {`${label}: `}
+              <span>{`${opens} - ${closes}`}</span>
+            </p>
+          ))}
         </div>
 
         {/* middle */}
@@ -30,7 +30,7 @@ const Footer = () => {
             style={{ objectFit: "contain" }}
           />
           <h4>{siteConfig.slogan}</h4>
-          <p>{siteConfig.address}</p>
+          <p>{`${siteConfig.address.street}. ${siteConfig.address.city}`}</p>
         </div>
 
         {/* right */}
