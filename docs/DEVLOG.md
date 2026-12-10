@@ -2,7 +2,11 @@
 
 Short dated notes: what changed, which files, why. Newest first.
 
-## 2026-12-10 — #6 README and GitHub page (branch `docs/portfolio-polish`)
+## 2026-12-11 — #12 form jump (branch `fix/hero-pin-shift`)
+
+- **Contact form no longer jumps** (`Contact.module.scss`): the real cause was the Contact video's placeholder box, not the hero (see DEBUG.md). The video has its aspect ratio from the first paint; new test `tests/contact-layout.spec.ts`; click retries removed from `forms-a11y` and `contact-form` tests. Loaded Contact section pixel-identical to main (3 widths, Chromium and Firefox).
+
+## 2026-12-10 — #6 README and GitHub page (PR #13)
 
 - **README**: opens with a GIF of the hero (title rising in, then the scroll scrub; recorded with Playwright, 720 px, 10 fps, 4.5 MB in `screenshots/`) and a fresh menu screenshot; new "Highlights", "Lighthouse" (before/after from #3) and "Challenges & what I learned" sections; outdated claims removed (Next.js image optimization is off since #3); "License" section.
 - **LICENSE**: MIT for the code; a note that photos and videos keep their own licenses (credits page).

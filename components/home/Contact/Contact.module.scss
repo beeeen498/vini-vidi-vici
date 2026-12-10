@@ -25,6 +25,9 @@
 
     .contactVideo {
       height: 80%;
+      // the video's own shape (1280x2276), so its box is right before it
+      // loads and the form beside it doesn't jump
+      aspect-ratio: 1280 / 2276;
       border-radius: 30px;
       position: relative;
       z-index: 1;

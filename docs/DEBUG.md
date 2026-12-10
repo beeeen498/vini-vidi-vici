@@ -89,3 +89,11 @@ Bugs we hit: symptom, error, cause, fix, lesson. Newest first.
 - **Cause:** both files used `process.env.VERCEL_URL`, which Vercel sets to the unique address of each deployment (it changes on every push and can be password-protected), not the production domain.
 - **Fix:** `siteConfig.url` holds the real address; sitemap and robots read it. `tests/seo-urls.spec.ts` checks both files list only that address.
 - **Lesson:** `VERCEL_URL` means "this deployment", not "the site". Anything public (sitemap, canonical links, link previews) needs the fixed production address.
+
+## 2026-12-11 — Contact form jumped when the video beside it loaded
+
+- **Symptom:** tests clicking "Send" sometimes missed in Firefox and WebKit; the form tests retried their clicks. Issue #12 blamed the hero's scroll setup.
+- **Error:** none; found by logging the form's position and the video's box every frame in 3 browsers.
+- **Cause:** not the hero (measured: page height and positions don't change when the pin is built). The Contact video loads only when scrolled near; until then the browser doesn't know its shape and draws a placeholder box (1344x672 in Firefox/WebKit, 300 wide in Chromium). When the video arrived, the box shrank to 378x672 and the form beside it moved ~100 px, right after the visitor scrolled there.
+- **Fix:** `aspect-ratio: 1280 / 2276` on the video (`Contact.module.scss`), so its box is right from the first paint. `tests/contact-layout.spec.ts` checks the form never moves while the video loads (fails without the fix in Firefox and WebKit). The click retries in the form tests are gone (280/280 runs pass on 5 browsers).
+- **Lesson:** measure before fixing what an old comment says. A video (or image) without a known shape resizes when it loads; give it width/height or an aspect ratio. Remaining, by design: Firefox swaps in the real font ~0.3 s after load, which resizes the form once before anyone can reach it.
