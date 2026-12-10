@@ -1,2 +1,5 @@
 # full-size original photos: the site only serves the resized copies in public/images
 source-images/
+
+# README images and GIF: not loaded by the site
+screenshots/
