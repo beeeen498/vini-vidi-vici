@@ -1,4 +1,11 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+// distance from the top of the screen to a section's top edge, in px
+const sectionTop = (page: Page, id: string) =>
+  page.evaluate(
+    (id) => document.getElementById(id)!.getBoundingClientRect().top,
+    id,
+  );
 
 test("user can navigate to the menu page", async ({ page }) => {
   await page.goto("/");
@@ -42,13 +49,9 @@ test("home page still works after going to the menu and back", async ({
   // nav links still scroll to the right section
   await page.getByRole("link", { name: "About Us" }).click();
   await expect
-    .poll(
-      () =>
-        page.evaluate(() =>
-          Math.abs(document.getElementById("about")!.getBoundingClientRect().top),
-        ),
-      { timeout: 10000 },
-    )
+    .poll(async () => Math.abs(await sectionTop(page, "about")), {
+      timeout: 10000,
+    })
     .toBeLessThan(100);
 });
 
@@ -66,13 +69,10 @@ for (const [linkName, sectionId] of [
     await expect(page).toHaveURL(/\/$/);
 
     // the section's top sits just under the header (about 70px from the top)
-    const sectionTop = () =>
-      page.evaluate(
-        (id) => document.getElementById(id)!.getBoundingClientRect().top,
-        sectionId,
-      );
-    await expect.poll(sectionTop, { timeout: 10000 }).toBeLessThan(120);
-    expect(await sectionTop()).toBeGreaterThanOrEqual(0);
+    await expect
+      .poll(() => sectionTop(page, sectionId), { timeout: 10000 })
+      .toBeLessThan(120);
+    expect(await sectionTop(page, sectionId)).toBeGreaterThanOrEqual(0);
 
     // the page is not left hidden by the pre-scroll trick
     await expect(page.locator("html")).not.toHaveClass(/preScroll/);
