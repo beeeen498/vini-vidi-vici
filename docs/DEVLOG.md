@@ -9,6 +9,8 @@ Short dated notes: what changed, which files, why. Newest first.
 - **Phone browsers** (`playwright.config.ts`): `phone-chrome` (Pixel 7) and `phone-safari` (iPhone 13) run the visitor flows in `PHONE_FLOWS`. Navigation tests open the ☰ menu on phones, scroll without the mouse wheel (mobile WebKit has none) and skip Cmd/Ctrl-click there. Full suite: 347 passed on 5 browsers in 2.7 min locally.
 - **CI** (`.github/workflows/ci.yml`, was `playwright.yml`): a `checks` job (lint, type check, unit tests, build) runs first; then one e2e job per browser, side by side; a final `test` job passes only if all passed (the one check branch protection requires). Node 22; a newer push cancels the older run.
 - **README** "Testing" section rewritten (both kinds of tests, commands, CI).
+- **First CI run**: checks 39 s, then the 5 browser jobs side by side (1.7–3.3 min), about 4 min in all.
+- **Code review fixes**: on `main` every merge keeps its CI result (only pull-request runs cancel older ones); the `test` job doesn't run when the whole run is cancelled; `ContactErrors` is its own type; the phone-menu helper waits for the header first. The page shift the form tests work around (hero pin set-up after load) is now issue #12.
 
 ## 2026-12-10 — #4 clean-up (PR #10)
 

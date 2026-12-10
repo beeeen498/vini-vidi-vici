@@ -2,7 +2,8 @@
 // when the field is fine.
 
 export type ContactFields = { name: string; email: string; message: string };
-export type ContactErrors = ContactFields;
+// one message per field; "" means the field is fine
+export type ContactErrors = Record<keyof ContactFields, string>;
 
 // something@something.something, without spaces: catches typos without
 // rejecting real addresses (a full check would need sending an email)

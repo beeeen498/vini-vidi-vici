@@ -3,6 +3,9 @@ import { test, expect, type Page } from "@playwright/test";
 // clicks a link in the header; on phones it sits in the ☰ menu, which
 // opens first
 async function clickNavLink(page: Page, name: string) {
+  // the header is in the page's HTML, so once it shows, the ☰ button's
+  // visibility (CSS, by screen width) is settled
+  await expect(page.getByRole("navigation")).toBeVisible();
   const open = page.getByRole("button", { name: "Open menu" });
   if (await open.isVisible()) await open.click();
   await page.getByRole("navigation").getByRole("link", { name, exact: true }).click();
