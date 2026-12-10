@@ -17,4 +17,5 @@ Short dated notes: what changed, which files, why. Newest first.
 - **Social icons are decoration** (`SocialsIcons.tsx`, `config/siteConfig.ts`): the restaurant is fictional, so the icons are hidden from screen readers (`aria-hidden`) and no longer look clickable; removed the unused `siteConfig.socials` (`"#"` links). Test: `tests/socials.spec.ts`.
 - **About text** (`About.tsx`): "stripped of the bullshit" → "stripped to the essentials", same confident tone.
 - **Code review fixes** (`lib/hashNavigation.ts`, `Nav.tsx`, `Hero.tsx`, `app/layout.tsx`): Cmd/Ctrl-click on section links opens a new tab normally; the hidden page always shows again after 3 s. Tests for both in `tests/navigation.spec.ts`.
+- **Tests for the 404 link and the logo** (`tests/home-links.spec.ts`): 404 "Back to Home", logo from /menu, logo scrolls to top on home.
 - Lint: 9 errors → 0 (7 warnings left, tracked in #4).
