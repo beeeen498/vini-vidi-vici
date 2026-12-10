@@ -71,6 +71,14 @@ With a production build running (`npm run build && npm start`), measure Lighthou
 node scripts/lighthouse.mjs
 ```
 
+## Link preview image
+
+`app/opengraph-image.jpg` is the image shown when the site's link is shared. After changing the hero, remake it from a running production build:
+
+```bash
+node scripts/make-preview-image.mjs
+```
+
 ## Testing
 
 End-to-end tests are written with Playwright, covering the reservation flow and page navigation across Chromium, Firefox, and WebKit.
