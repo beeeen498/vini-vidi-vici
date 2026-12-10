@@ -28,7 +28,7 @@ const Header = () => {
           }
         }}
       >
-        <Image className={styles.logo} src="/images/logo.png" alt="logo" width={120} height={30} style={{ objectFit: "contain" }} />
+        <Image className={styles.logo} src="/images/logo.png" alt="Veni Vidi Vici home" width={120} height={30} style={{ objectFit: "contain" }} />
       </Link>
       <Nav />
     </header>

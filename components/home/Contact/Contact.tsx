@@ -194,7 +194,7 @@ const Contact = () => {
           ref={rightLeafRef}
           className={styles.rightLeaf}
           src="/images/Contact/right-leaf.png"
-          alt="leaf"
+          alt=""
           width={100}
           height={220}
           style={{ objectFit: "contain", width: "auto", height: "auto" }}
@@ -203,7 +203,7 @@ const Contact = () => {
           ref={leftLeafRef}
           className={styles.leftLeaf}
           src="/images/Contact/left-leaf.png"
-          alt="leaf"
+          alt=""
           width={100}
           height={200}
           style={{ objectFit: "contain", width: "auto", height: "auto" }}

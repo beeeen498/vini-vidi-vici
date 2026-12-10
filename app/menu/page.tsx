@@ -46,11 +46,13 @@ export default function Menu() {
       <div className={styles.noiseFilter}></div>
 
       {/* back to top progress ring */}
-      <div
+      <button
+        type="button"
+        aria-label="Back to top"
         className={`${styles.progressRing} ${showArrow ? styles.show : ""}`}
         onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
       >
-        <svg viewBox="-2 -2 60 60" width="56" height="56">
+        <svg viewBox="-2 -2 60 60" width="56" height="56" aria-hidden="true">
           {/* background circle */}
           <circle cx="28" cy="28" r="24" />
 
@@ -78,7 +80,7 @@ export default function Menu() {
             strokeLinejoin="round"
           />
         </svg>
-      </div>
+      </button>
 
       {/* title */}
       <div className={styles.menuTitleContainer}>
@@ -107,7 +109,7 @@ export default function Menu() {
               <div className={styles.categoryDecoration}>
                 <Image
                   src="/images/Menu/royal-decoration.png"
-                  alt="decoration"
+                  alt=""
                   fill
                   className={styles.menuDecorationImg}
                 />
@@ -132,7 +134,7 @@ export default function Menu() {
         <div className={styles.categoryDecoration}>
           <Image
             src="/images/Menu/royal-decoration.png"
-            alt="decoration"
+            alt=""
             fill
             className={styles.menuDecorationImg}
           />
