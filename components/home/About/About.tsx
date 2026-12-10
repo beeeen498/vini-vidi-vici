@@ -1,18 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import useScrollAnimation from "@/hooks/useScrollAnimation";
 import { scrollBehavior } from "@/lib/motion";
 import styles from "./About.module.scss";
 
-gsap.registerPlugin(ScrollTrigger);
-
 const About = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-
   const gridRef = useScrollAnimation<HTMLDivElement>({
     from: { opacity: 0, y: 80 },
     // stacked layouts (up to 1033px, see About.module.scss) put the photos

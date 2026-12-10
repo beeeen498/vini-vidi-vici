@@ -18,11 +18,6 @@ const MenuCategorySelector = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const categories = {
-    Food: menuData.food.map((cat) => cat.title), // ["Appetizers", ...]
-    Drinks: menuData.drinks.map((cat) => cat.title), // ["Cocktails", "Mocktails", "Wines"]
-  };
-
   const handleClick = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
