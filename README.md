@@ -11,7 +11,7 @@ A website for a fictional Italian restaurant, built as a frontend portfolio piec
 ## Highlights
 
 - **Scroll-driven video hero:** the video moves frame by frame with the scroll (GSAP ScrollTrigger, pinned). Re-encoded so it stays smooth when jumping around: 4.5 MB → 1.3 MB.
-- **Fast:** Lighthouse performance 99–100 (see below). Images are resized ahead of time (68.6 MB of originals → 2.3 MB served); the hero text animates in CSS, so it shows at the first paint.
+- **Fast:** Lighthouse performance 96–100 (see below). Images are resized ahead of time (68.6 MB of originals → 2.3 MB served); the hero text animates in CSS, so it shows at the first paint.
 - **Accessible:** checked with axe on every page at desktop and phone size; works with the keyboard alone (focus stays inside the open phone menu); with "Reduce motion" on, the animations are off (the hero video still follows the scroll, since it only moves when you do: [ADR 0001](docs/decisions/0001-reduced-motion-keeps-hero-scroll.md)); background videos have a pause button.
 - **Tested:** unit tests (Vitest) for the booking and form rules; end-to-end tests (Playwright) on 3 desktop browsers and 2 phones; CI runs all of it on every pull request.
 - **Menu page:** sticky category buttons, smooth jumps to each section, a back-to-top ring that shows scroll progress.
@@ -40,13 +40,13 @@ The "was" numbers are from before the performance work ([#3](https://github.com/
 
 ## Challenges & what I learned
 
-- **Jumping to a section after the hero is pinned.** Arriving at `/#about` from the menu page, the browser jumped to the section *before* GSAP added the hero's scroll space, so it landed in the wrong place. The fix hides the page for a moment, waits for the pin to settle, then scrolls; and it never hides for more than 3 seconds, so a failed video can't leave the page blank. A test records the section's position in every frame to prove there is no visible jump.
+- **Jumping to a section after the hero is pinned.** Arriving at `/#about` from the menu page, the browser jumped to the section *before* GSAP added the hero's scroll space, so it landed in the wrong place. The fix hides the page for a moment, builds the pin, waits briefly for the layout to settle, then scrolls; and it never hides for more than 3 seconds, so a failed video can't leave the page blank. A test records the section's position in every frame to prove there is no visible jump.
 - **Smooth scrolling that wasn't wanted.** `scroll-behavior: smooth` in CSS also animates scrolls made from JavaScript, so the page was shown mid-scroll. Lesson: tests that check only the final position miss jumps along the way.
 - **A flaky test that found a real bug.** A test failed only sometimes in Firefox. One cause was the test; the other was real: clicking "Send" before the page's JavaScript loaded reloaded the page. The buttons now wait until the page is ready.
-- **"Lazy" wrappers with no height.** The menu page rendered each category only when scrolled near, so the page grew while loading and pushed content down (Lighthouse 79 → 96 once fixed). Lesson: let the browser lazy-load images instead of hiding whole sections.
+- **"Lazy" wrappers with no height.** The menu page rendered each category only when scrolled near, so the page grew while loading and pushed content down (Lighthouse 78 → 96 on phones once fixed). Lesson: let the browser lazy-load images instead of hiding whole sections.
 - **`VERCEL_URL` is not the site's address.** It is the address of one deployment, so the live sitemap pointed search engines at a temporary address. The public address now lives in one place.
 
-Every bug, with symptom, cause, fix and lesson, is in [docs/DEBUG.md](docs/DEBUG.md); decisions are in [docs/decisions](docs/decisions); a dated log of the work is in [docs/DEVLOG.md](docs/DEVLOG.md).
+The bugs found while upgrading the site, each with symptom, cause, fix and lesson, are in [docs/DEBUG.md](docs/DEBUG.md); decisions are in [docs/decisions](docs/decisions); a dated log of the work is in [docs/DEVLOG.md](docs/DEVLOG.md).
 
 ## Running Locally
 

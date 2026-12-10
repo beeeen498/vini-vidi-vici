@@ -4,12 +4,13 @@ Short dated notes: what changed, which files, why. Newest first.
 
 ## 2026-12-10 — #6 README and GitHub page (branch `docs/portfolio-polish`)
 
-- **README**: opens with a GIF of the hero (title rising in, then the scroll scrub; recorded with Playwright, 720 px, 10 fps, 4.3 MB in `screenshots/`) and a fresh menu screenshot; new "Highlights", "Lighthouse" (before/after from #3) and "Challenges & what I learned" sections; outdated claims removed (Next.js image optimization is off since #3); "License" section.
+- **README**: opens with a GIF of the hero (title rising in, then the scroll scrub; recorded with Playwright, 720 px, 10 fps, 4.5 MB in `screenshots/`) and a fresh menu screenshot; new "Highlights", "Lighthouse" (before/after from #3) and "Challenges & what I learned" sections; outdated claims removed (Next.js image optimization is off since #3); "License" section.
 - **LICENSE**: MIT for the code; a note that photos and videos keep their own licenses (credits page).
 - **CLAUDE.md** (project): stack, where things are, commands, repo rules.
 - **GitHub page** (settings, not code): description, 10 topics, homepage link fixed (was the dead `veni-vidi-vici-psi.vercel.app`).
 - `.vercelignore`: `screenshots/` (README only, not loaded by the site).
 - Left for the owner: adding a `veni-…` address in the Vercel dashboard (no Vercel access from here).
+- **Review fixes**: README numbers corrected (96–100; menu phone 78 → 96) and wording made exact; `npm run lint` now fails on any warning (`--max-warnings 0`), so CI enforces "0 warnings".
 
 ## 2026-12-10 — #5 tests and CI (PR #11)
 
