@@ -81,3 +81,11 @@ Bugs we hit: symptom, error, cause, fix, lesson. Newest first.
 - **Cause:** `LazySection` rendered nothing for each food category until it came near the screen. The page started short and grew as categories filled in, pushing the drinks down. It also kept every dish out of the HTML.
 - **Fix:** removed `LazySection`; categories render directly. Photos still load lazily (`next/image` uses `loading="lazy"`). A test measures layout shift while scrolling (< 0.1) and checks every dish is in the HTML.
 - **Lesson:** "lazy" wrappers that render nothing have no height; reserve the space or let the browser lazy-load just the images.
+
+## 2026-12-10 — Sitemap pointed search engines at a temporary address
+
+- **Symptom:** the live `robots.txt` and `sitemap.xml` listed `https://veni-vidi-vici-bib723u2e-ben-kedems-projects.vercel.app`, not the site's address.
+- **Error:** none; found in a code review and confirmed with `curl` on the live site.
+- **Cause:** both files used `process.env.VERCEL_URL`, which Vercel sets to the unique address of each deployment (it changes on every push and can be password-protected), not the production domain.
+- **Fix:** `siteConfig.url` holds the real address; sitemap and robots read it. `tests/seo-urls.spec.ts` checks both files list only that address.
+- **Lesson:** `VERCEL_URL` means "this deployment", not "the site". Anything public (sitemap, canonical links, link previews) needs the fixed production address.

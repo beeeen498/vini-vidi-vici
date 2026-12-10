@@ -1,6 +1,9 @@
 const siteConfig = {
   // restaurant info
   name: "Veni Vidi Vici",
+  // the live site's address (no trailing slash), for search engines and
+  // link previews; change it here when the domain changes
+  url: "https://vini-vidi-vici.vercel.app",
   slogan: "Modern Italian. Timeless taste.",
   // used by the footer and by the search-engine data (StructuredData)
   address: { street: "27 Via Roma", city: "Tel Aviv", country: "IL" },

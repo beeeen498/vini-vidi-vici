@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
+import siteConfig from "@/config/siteConfig";
 
-const baseUrl = process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
-  : "http://localhost:3000";
+const baseUrl = siteConfig.url;
 
 export default function robots(): MetadataRoute.Robots {
   return {
