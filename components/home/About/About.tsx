@@ -55,7 +55,6 @@ const About = () => {
             src="/images/AboutUs/image-1.jpg"
             alt=""
             fill
-            priority
             style={{ objectFit: "cover", objectPosition: "center" }}
           />
         </div>
@@ -66,7 +65,6 @@ const About = () => {
             src="/images/AboutUs/image-2.jpg"
             alt=""
             fill
-            priority
             style={{ objectFit: "cover", objectPosition: "center" }}
           />
         </div>

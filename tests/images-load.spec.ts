@@ -21,3 +21,15 @@ for (const path of ["/", "/menu"]) {
     }
   });
 }
+
+test("About photos (far down the page) wait until they're scrolled near", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const photos = page.locator("#about img");
+  expect(await photos.count()).toBeGreaterThan(0);
+  for (const img of await photos.all()) {
+    await expect(img).toHaveAttribute("loading", "lazy");
+    await expect(img).not.toHaveAttribute("fetchpriority", "high");
+  }
+});
