@@ -2,7 +2,13 @@
 
 Short dated notes: what changed, which files, why. Newest first.
 
-## 2026-12-10 — #3 speed (branch `perf/assets`)
+## 2026-12-10 — #4 clean-up (branch `refactor/cleanup`)
+
+- **Unused code** (`About.tsx`, `featuredItemsList.ts`, `MenuCategorySelector.tsx`): removed what 4 lint warnings pointed at, plus a duplicate GSAP plugin registration in About.
+- **Leftovers** (`pnpm-workspace.yaml`, `postcss.config.mjs`, `package.json`): deleted an unfilled pnpm template (the project uses npm) and removed packages nothing imports: `framer-motion`, `react-responsive`, Tailwind and its PostCSS config.
+- **Small refactors**: removed Contact leaf heights that never applied (the inline `height: auto` wins); back-to-top ring uses `var(--gold)` through `currentColor`; simpler `TITLE_WORDS` in `Hero.tsx`. Contact and back-to-top checked pixel by pixel against main.
+
+## 2026-12-10 — #3 speed (PR #9)
 
 - **Measuring** (`scripts/lighthouse.mjs`): median of 3 Lighthouse runs for `/` and `/menu`, phone and desktop. Before numbers are in #3.
 - **Pre-resized images** (`scripts/resize-images.mjs`, `next.config.ts`, `.vercelignore`, ADR 0002): originals moved to `source-images/` (not deployed); the script writes 2x-display-size copies into `public/images` (68.6 MB → 2.3 MB, none over 400 KB) and Next.js on-the-fly resizing is off. Contact leaves got an explicit size (see DEBUG). All 216 images' on-screen sizes match `main`. `sharp` is now a pinned dev dependency. Test: `tests/images-load.spec.ts`.
