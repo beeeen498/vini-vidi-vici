@@ -1,5 +1,13 @@
 import { test, expect, type Page } from "@playwright/test";
 
+// clicks a link in the header; on phones it sits in the ☰ menu, which
+// opens first
+async function clickNavLink(page: Page, name: string) {
+  const open = page.getByRole("button", { name: "Open menu" });
+  if (await open.isVisible()) await open.click();
+  await page.getByRole("navigation").getByRole("link", { name, exact: true }).click();
+}
+
 // distance from the top of the screen to a section's top edge, in px
 const sectionTop = (page: Page, id: string) =>
   page.evaluate(
@@ -10,8 +18,8 @@ const sectionTop = (page: Page, id: string) =>
 test("user can navigate to the menu page", async ({ page }) => {
   await page.goto("/");
 
-  // click the Menu link in the nav (exact, so it doesn't match "our menu")
-  await page.getByRole("link", { name: "Menu", exact: true }).click();
+  // the Menu link in the nav (exact, so it doesn't match "our menu")
+  await clickNavLink(page, "Menu");
 
   await expect(page).toHaveURL(/\/menu/);
   await expect(page.getByRole("heading", { name: "OUR MENU" })).toBeVisible();
@@ -21,7 +29,7 @@ test("home page still works after going to the menu and back", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Menu", exact: true }).click();
+  await clickNavLink(page, "Menu");
   await expect(page).toHaveURL(/\/menu/);
 
   // browser Back = client-side navigation, the home page mounts again
@@ -40,14 +48,15 @@ test("home page still works after going to the menu and back", async ({
     timeout: 15000,
   });
   const before = await videoTime();
-  await page.mouse.wheel(0, 400);
+  // scroll the page (phones have no mouse wheel)
+  await page.evaluate(() => window.scrollBy(0, 400));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await expect
     .poll(videoTime, { timeout: 10000 })
     .toBeGreaterThan(before + 0.1);
 
   // nav links still scroll to the right section
-  await page.getByRole("link", { name: "About Us" }).click();
+  await clickNavLink(page, "About Us");
   await expect
     .poll(async () => Math.abs(await sectionTop(page, "about")), {
       timeout: 10000,
@@ -64,7 +73,7 @@ for (const [linkName, sectionId] of [
     page,
   }) => {
     await page.goto("/menu");
-    await page.getByRole("link", { name: linkName, exact: true }).click();
+    await clickNavLink(page, linkName);
 
     await expect(page).toHaveURL(/\/$/);
 
@@ -82,7 +91,9 @@ for (const [linkName, sectionId] of [
 for (const startPage of ["/", "/menu"]) {
   test(`Cmd/Ctrl-click on a section link on ${startPage} opens a new tab and leaves this page alone`, async ({
     page,
+    isMobile,
   }) => {
+    test.skip(isMobile, "phones have no Cmd/Ctrl key");
     await page.goto(startPage);
 
     const newTab = page.context().waitForEvent("page");
@@ -104,7 +115,7 @@ test("the page is never left blank if the hero video fails to load", async ({
   await page.route("**/videos/Hero/**", (route) => route.abort());
 
   await page.goto("/menu");
-  await page.getByRole("link", { name: "About Us", exact: true }).click();
+  await clickNavLink(page, "About Us");
 
   // without the video the hero never tidies the URL, so #about may stay
   await expect(page).toHaveURL(/\/(#about)?$/);
@@ -134,7 +145,7 @@ test("going to a home section from the menu shows no visible scroll jump", async
   });
   await page.goto("/menu");
 
-  await page.getByRole("link", { name: "About Us", exact: true }).click();
+  await clickNavLink(page, "About Us");
   await expect(page.locator("html")).not.toHaveClass(/preScroll/, {
     timeout: 10000,
   });
