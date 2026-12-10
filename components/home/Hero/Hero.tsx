@@ -13,6 +13,18 @@ import { prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
+// The title's letters are in the HTML and rise in with a CSS animation
+// (Hero.module.scss), so it starts at first paint instead of waiting for
+// JavaScript. Each letter gets its position, for the stagger.
+const TITLE = "Veni, Vidi, Vici";
+const TITLE_WORDS = TITLE.split(" ").reduce<{ letter: string; index: number }[][]>(
+  (words, word) => {
+    const start = words.flat().length;
+    return [...words, [...word].map((letter, i) => ({ letter, index: start + i }))];
+  },
+  [],
+);
+
 // jump to a #hash section once the layout is final (used when arriving from another page)
 function handleHashScroll() {
   const hash = window.location.hash.slice(1);
@@ -36,7 +48,6 @@ function handleHashScroll() {
 }
 
 const Hero = () => {
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -46,15 +57,11 @@ const Hero = () => {
       const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
       // --- text reveal (skipped with Reduce motion on: text just appears) ---
+      // (the title animates in CSS; see TITLE above)
       const subtitleElements = document.querySelectorAll(`.${styles.subtitle}`);
-      gsap.set([headingRef.current, ...subtitleElements], {
-        visibility: "visible",
-      });
+      gsap.set(subtitleElements, { visibility: "visible" });
 
       if (!prefersReducedMotion()) {
-        const split = new SplitText(headingRef.current!, {
-          type: "chars, words",
-        });
         const paragraphSplit = new SplitText(subtitleElements, {
           type: "lines",
           // lines keep whole words, so screen readers can read them as normal
@@ -62,16 +69,8 @@ const Hero = () => {
           aria: "none",
         });
 
-        gsap.set(split.chars, { yPercent: 100, opacity: 0 });
         gsap.set(paragraphSplit.lines, { yPercent: 100, opacity: 0 });
 
-        gsap.to(split.chars, {
-          yPercent: 0,
-          opacity: 1,
-          duration: 1.8,
-          ease: "expo.out",
-          stagger: 0.06,
-        });
         gsap.to(paragraphSplit.lines, {
           yPercent: 0,
           opacity: 1,
@@ -153,8 +152,27 @@ const Hero = () => {
       {/* content */}
       <div className={styles.heroContent}>
         {/* heading */}
-        <h1 ref={headingRef} className={styles.heroHeading}>
-          Veni, Vidi, Vici
+        <h1 className={styles.heroHeading}>
+          <span className="visuallyHidden">{TITLE}</span>
+          <span aria-hidden="true">
+            {TITLE_WORDS.map((word, w) => (
+              <span key={w}>
+                {w > 0 && " "}
+                <span className={styles.titleWord}>
+                  {word.map(({ letter, index }) => (
+                    <span
+                      key={index}
+                      data-letter
+                      className={styles.titleLetter}
+                      style={{ "--i": index } as React.CSSProperties}
+                    >
+                      {letter}
+                    </span>
+                  ))}
+                </span>
+              </span>
+            ))}
+          </span>
         </h1>
 
         {/* main text */}
