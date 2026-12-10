@@ -60,6 +60,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Install the browser
+        # usually ~1 min; a stuck download fails fast and the job can be re-run
+        timeout-minutes: 5
         run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Build the site
         run: npm run build

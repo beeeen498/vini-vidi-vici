@@ -2,11 +2,20 @@
 
 Short dated notes: what changed, which files, why. Newest first.
 
-## 2026-12-11 — #6 new site address (branch `chore/new-site-address`)
+## 2026-12-11 — CI time limit and docs catch-up (#17)
 
-- The site's address is now `veni-vidi-vici-restaurant.vercel.app` (added by the owner in Vercel; the old `vini-vidi-vici.vercel.app` forwards to it). Changed in `config/siteConfig.ts` (sitemap, robots, link previews, search data) and README; GitHub homepage link updated.
+- `.github/workflows/ci.yml`: the browser install step has its own 5-minute limit (see DEBUG.md).
+- DEVLOG entries below completed (hero.png removal, 308 redirect, PR numbers).
 
-## 2026-12-11 — #12 form jump (branch `fix/hero-pin-shift`)
+## 2026-12-11 — Unused hero screenshot removed (PR #15)
+
+- `screenshots/hero.png` deleted: the README shows `hero-scroll.gif` since #6; nothing referenced it.
+
+## 2026-12-11 — #6 new site address (PR #16)
+
+- The site's address is now `veni-vidi-vici-restaurant.vercel.app` (added by the owner in Vercel; the old `vini-vidi-vici.vercel.app` forwards to it). Changed in `config/siteConfig.ts` (sitemap, robots, link previews, search data) and README; GitHub homepage link updated. The owner set the old address's redirect to 308 (permanent), so search engines move to the new address; checked with `curl -I`.
+
+## 2026-12-11 — #12 form jump (PR #14)
 
 - **Contact form no longer jumps** (`Contact.module.scss`): the real cause was the Contact video's placeholder box, not the hero (see DEBUG.md). The video has its aspect ratio from the first paint; new test `tests/contact-layout.spec.ts`; click retries removed from `forms-a11y` and `contact-form` tests. Loaded Contact section pixel-identical to main (3 widths, Chromium and Firefox).
 
