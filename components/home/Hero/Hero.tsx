@@ -137,6 +137,9 @@ const Hero = () => {
         <video
           ref={videoRef}
           src="/videos/Hero/wine-compressed.mp4"
+          // the video's first frame, shown until the video arrives
+          // (ffmpeg -i wine-compressed.mp4 -frames:v 1 -q:v 4 poster.jpg)
+          poster="/images/Hero/poster.jpg"
           muted
           playsInline
           preload="auto"

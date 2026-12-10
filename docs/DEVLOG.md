@@ -7,6 +7,7 @@ Short dated notes: what changed, which files, why. Newest first.
 - **Measuring** (`scripts/lighthouse.mjs`): median of 3 Lighthouse runs for `/` and `/menu`, phone and desktop. Before numbers are in #3.
 - **Pre-resized images** (`scripts/resize-images.mjs`, `next.config.ts`, `.vercelignore`, ADR 0002): originals moved to `source-images/` (not deployed); the script writes 2x-display-size copies into `public/images` (68.6 MB → 2.3 MB, none over 400 KB) and Next.js on-the-fly resizing is off. Contact leaves got an explicit size (see DEBUG). All 216 images' on-screen sizes match `main`. `sharp` is now a pinned dev dependency. Test: `tests/images-load.spec.ts`.
 - **Less up front** (`About.tsx`, deleted `public/videos/Hero/wine.mp4`): the 6.5 MB unused hero video is gone (the site plays `wine-compressed.mp4`); the 2 About photos lose `priority`, so they load when scrolled near instead of competing with the hero. Test in `tests/images-load.spec.ts`.
+- **Hero poster** (`Hero.tsx`, new `public/images/Hero/poster.jpg`, 23 KB): the video's first frame (made with ffmpeg), shown until the video arrives, so a slow phone sees the glass instead of an empty dark hero. Lighthouse showed the main content (LCP) is the hero title, not the video, so this helps what visitors see, not the score. Test: `tests/hero-poster.spec.ts`.
 
 ## 2026-12-10 — Accessibility (issue #2, PR #8)
 
