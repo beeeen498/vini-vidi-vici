@@ -49,7 +49,12 @@ const Hero = () => {
         type: "chars, words",
       });
       const subtitleElements = document.querySelectorAll(`.${styles.subtitle}`);
-      const paragraphSplit = new SplitText(subtitleElements, { type: "lines" });
+      const paragraphSplit = new SplitText(subtitleElements, {
+        type: "lines",
+        // lines keep whole words, so screen readers can read them as normal
+        // text ("auto" would put a not-allowed aria-label on the <p>)
+        aria: "none",
+      });
 
       gsap.set([headingRef.current, ...subtitleElements], {
         visibility: "visible",
@@ -160,9 +165,9 @@ const Hero = () => {
               ingredients, bold flavors, and authentic recipes — designed to
               conquer your taste buds.
             </p>
-            <button>
-              <Link href="/menu">our menu</Link>
-            </button>
+            <Link href="/menu" className={`buttonLink ${styles.menuLink}`}>
+              our menu
+            </Link>
           </div>
         </div>
       </div>

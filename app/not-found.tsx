@@ -7,7 +7,7 @@ export default function NotFound() {
       <h1>404</h1>
       <h2>Page Not Found</h2>
       <p>The page you&apos;re looking for doesn&apos;t exist or has been moved.</p>
-      <Link href="/" className={styles.homeLink}>
+      <Link href="/" className="buttonLink">
         Back to Home
       </Link>
     </div>

@@ -22,7 +22,6 @@ const FeaturedItems = () => {
         <h2>Most popular cocktails:</h2>
 
         <ul ref={cocktailsRef} className={styles.popularList}>
-          <div className={styles.listItemsContainer}>
             {cocktailLists.map(({ name, country, detail, price }) => (
               <li className={styles.popularListItem} key={name}>
                 <div className={styles.listItemDetails}>
@@ -36,7 +35,6 @@ const FeaturedItems = () => {
                 </div>
               </li>
             ))}
-          </div>
         </ul>
       </div>
 
@@ -45,7 +43,6 @@ const FeaturedItems = () => {
         <h2>Most loved mocktails:</h2>
 
         <ul ref={mocktailsRef} className={styles.popularList}>
-          <div className={styles.listItemsContainer}>
             {mockTailLists.map(({ name, country, detail, price }) => (
               <li className={styles.popularListItem} key={name}>
                 <div className={styles.listItemDetails}>
@@ -59,7 +56,6 @@ const FeaturedItems = () => {
                 </div>
               </li>
             ))}
-          </div>
         </ul>
       </div>
     </section>

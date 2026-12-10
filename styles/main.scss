@@ -63,6 +63,24 @@ button {
   }
 }
 
+// a link that looks like the site's buttons
+.buttonLink {
+  box-sizing: content-box; // same sizing as buttons (they use `all: unset`)
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background-color: var(--white);
+  text-align: center;
+  color: var(--black);
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: var(--gold);
+  }
+}
+
 // hidden on screen, still read by screen readers
 .visuallyHidden {
   position: absolute;
