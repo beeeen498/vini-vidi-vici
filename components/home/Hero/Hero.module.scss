@@ -90,8 +90,18 @@
                 .heroSlogan {
                     color: var(--gold);
                     font-size: clamp(16px, 50px, 200px);
-                    visibility: hidden; 
                     width: 100%;
+
+                    // one line each, rising in like the title, after a 1s pause
+                    .sloganLine {
+                        display: block;
+                        animation: titleRise 1.8s cubic-bezier(0.19, 1, 0.22, 1) both;
+                        animation-delay: calc(1s + var(--i) * 0.06s);
+
+                        @media (prefers-reduced-motion: reduce) {
+                            animation: none;
+                        }
+                    }
                 }
 
                 .socialIcons {

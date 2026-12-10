@@ -16,6 +16,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 // The title's letters are in the HTML and rise in with a CSS animation
 // (Hero.module.scss), so it starts at first paint instead of waiting for
 // JavaScript. Each letter gets its position, for the stagger.
+// The slogan's lines rise in the same way, after a 1s pause.
+const SLOGAN_LINES = ["Lose Yourself to", "Italian Flavor"];
 const TITLE = "Veni, Vidi, Vici";
 const TITLE_WORDS = TITLE.split(" ").reduce<{ letter: string; index: number }[][]>(
   (words, word) => {
@@ -56,13 +58,14 @@ const Hero = () => {
       const video = videoRef.current!;
       const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
-      // --- text reveal (skipped with Reduce motion on: text just appears) ---
-      // (the title animates in CSS; see TITLE above)
-      const subtitleElements = document.querySelectorAll(`.${styles.subtitle}`);
-      gsap.set(subtitleElements, { visibility: "visible" });
+      // --- paragraph reveal (skipped with Reduce motion on: text just appears) ---
+      // The title and slogan animate in CSS (see TITLE and SLOGAN_LINES). The
+      // paragraph's lines depend on the screen width, so GSAP splits it here.
+      const paragraph = document.querySelector(`.${styles.heroParagraph}`);
+      gsap.set(paragraph, { visibility: "visible" });
 
       if (!prefersReducedMotion()) {
-        const paragraphSplit = new SplitText(subtitleElements, {
+        const paragraphSplit = new SplitText(paragraph, {
           type: "lines",
           // lines keep whole words, so screen readers can read them as normal
           // text ("auto" would put a not-allowed aria-label on the <p>)
@@ -77,7 +80,9 @@ const Hero = () => {
           duration: 1.8,
           ease: "expo.out",
           stagger: 0.06,
-          delay: 1,
+          // continues the slogan's rhythm: 1s, then 0.06s per line, and the
+          // slogan's 2 lines come first
+          delay: 1 + SLOGAN_LINES.length * 0.06,
         });
       }
 
@@ -178,8 +183,19 @@ const Hero = () => {
         {/* main text */}
         <div className={styles.heroText}>
           <div className={styles.sloganAndIcons}>
-            <h2 className={`${styles.heroSlogan} ${styles.subtitle}`}>
-              Lose Yourself to <br /> Italian Flavor
+            <h2 className={styles.heroSlogan}>
+              {SLOGAN_LINES.map((line, i) => (
+                <span
+                  key={line}
+                  data-line
+                  className={styles.sloganLine}
+                  style={{ "--i": i } as React.CSSProperties}
+                >
+                  {/* the space keeps the words apart for screen readers */}
+                  {i > 0 && " "}
+                  {line}
+                </span>
+              ))}
             </h2>
             <div className={styles.socialIcons}>
               <SocialsIcons size={25} />
@@ -187,7 +203,7 @@ const Hero = () => {
           </div>
 
           <div className={styles.paragraphAndBtn}>
-            <p className={`${styles.heroParagraph} ${styles.subtitle}`}>
+            <p className={styles.heroParagraph}>
               Veni Vidi Vici serves modern Italian cuisine crafted from fresh
               ingredients, bold flavors, and authentic recipes — designed to
               conquer your taste buds.

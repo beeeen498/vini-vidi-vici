@@ -15,8 +15,8 @@ test.describe("with Reduce motion on", () => {
 
     await expect(title).toBeVisible();
     await expect(title).toHaveAccessibleName("Veni, Vidi, Vici");
-    const animations = await title
-      .locator("[data-letter]")
+    const animations = await page
+      .locator("#hero [data-letter], #hero [data-line]")
       .evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName));
     expect(animations.length).toBeGreaterThan(0);
     expect(animations.every((n) => n === "none")).toBe(true);
