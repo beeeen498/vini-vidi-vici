@@ -19,12 +19,10 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 // The slogan's lines rise in the same way, after a 1s pause.
 const SLOGAN_LINES = ["Lose Yourself to", "Italian Flavor"];
 const TITLE = "Veni, Vidi, Vici";
-const TITLE_WORDS = TITLE.split(" ").reduce<{ letter: string; index: number }[][]>(
-  (words, word) => {
-    const start = words.flat().length;
-    return [...words, [...word].map((letter, i) => ({ letter, index: start + i }))];
-  },
-  [],
+// each letter keeps its position in the whole title, for the CSS stagger
+let letterIndex = 0;
+const TITLE_WORDS = TITLE.split(" ").map((word) =>
+  [...word].map((letter) => ({ letter, index: letterIndex++ })),
 );
 
 // jump to a #hash section once the layout is final (used when arriving from another page)
