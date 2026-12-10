@@ -52,13 +52,19 @@ const MenuCategorySelector = () => {
           ))}
 
           {/* Drinks toggle */}
-          <button className={styles.categoryButton} onClick={toggleDrinks}>
+          <button
+            className={styles.categoryButton}
+            onClick={toggleDrinks}
+            aria-expanded={drinksExpanded}
+            aria-controls="drinks-categories"
+          >
             Drinks
           </button>
         </div>
 
         {/* drinks sub-categories */}
         <div
+          id="drinks-categories"
           className={`${styles.subCategories} ${drinksExpanded ? styles.show : ""}`}
         >
           {menuData.drinks.map((category) => (
