@@ -1,3 +1,16 @@
+// the rise animation of the title letters and slogan lines. Duration and
+// stagger come from TEXT_RISE in Hero.tsx (as CSS variables on #hero), so
+// the GSAP paragraph uses the same numbers. The curve is GSAP's expo.out.
+// $start: when the first item starts; each next one starts --rise-stagger later.
+@mixin rise($start) {
+    animation: titleRise var(--rise-duration) cubic-bezier(0.19, 1, 0.22, 1) both;
+    animation-delay: calc(#{$start} + var(--i) * var(--rise-stagger));
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
 .hero {
     position: relative;
     height: 200vh; 
@@ -58,8 +71,7 @@
             color: #bec3cb;
             text-wrap: none;
 
-            // letter-by-letter rise: same motion the GSAP version had
-            // (1.8s, expo.out, 0.06s between letters); runs from first paint
+            // letter-by-letter rise from first paint (see the rise mixin)
             .titleWord {
                 display: inline-block;
                 white-space: nowrap;
@@ -67,12 +79,7 @@
 
             .titleLetter {
                 display: inline-block;
-                animation: titleRise 1.8s cubic-bezier(0.19, 1, 0.22, 1) both;
-                animation-delay: calc(var(--i) * 0.06s);
-
-                @media (prefers-reduced-motion: reduce) {
-                    animation: none;
-                }
+                @include rise(0s);
             }
         }
 
@@ -92,15 +99,10 @@
                     font-size: clamp(16px, 50px, 200px);
                     width: 100%;
 
-                    // one line each, rising in like the title, after a 1s pause
+                    // one line each, rising in like the title, after a pause
                     .sloganLine {
                         display: block;
-                        animation: titleRise 1.8s cubic-bezier(0.19, 1, 0.22, 1) both;
-                        animation-delay: calc(1s + var(--i) * 0.06s);
-
-                        @media (prefers-reduced-motion: reduce) {
-                            animation: none;
-                        }
+                        @include rise(var(--slogan-delay));
                     }
                 }
 

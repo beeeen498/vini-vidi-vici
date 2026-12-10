@@ -8,10 +8,14 @@ import styles from "./About.module.scss";
 const About = () => {
   const gridRef = useScrollAnimation<HTMLDivElement>({
     from: { opacity: 0, y: 80 },
-    // stacked layouts (up to 1033px, see About.module.scss) put the photos
-    // below the text, so they fade in as soon as they come on screen
-    trigger: () =>
-      window.matchMedia("(max-width: 1033px)").matches ? "top 85%" : "top 30%",
+    // when the layout is stacked (About.module.scss sets a column direction),
+    // the photos sit below the text, so they fade in as soon as they come on
+    // screen; re-checked on every resize
+    trigger: () => {
+      const section = document.getElementById("about");
+      const stacked = section && getComputedStyle(section).flexDirection.startsWith("column");
+      return stacked ? "top 85%" : "top 30%";
+    },
     stagger: 0.15,
     animateChildren: true,
   });
