@@ -2,6 +2,10 @@
 
 Short dated notes: what changed, which files, why. Newest first.
 
+## 2026-12-10 — Accessibility (issue #2, PR #8)
+
+- **axe accessibility scan** (`tests/accessibility.spec.ts`, dev dependency `@axe-core/playwright`): scans `/` and `/menu` at desktop and phone size against WCAG 2.1 A/AA, after scrolling so lazy sections render. Baseline: menu passes; home has 4 problems (nested button/link, `<div>` inside `<ul>` in the featured lists, SplitText's `aria-label` on a `<p>`).
+
 ## 2026-12-10 — First-impression fixes (issue #1, PR #7)
 
 - **Portfolio review and plan.** Reviewed the whole project and opened issues #1–#6 on the "Veni Vidi Vici" board: first impressions, accessibility, performance, refactor/SEO, testing, README/GitHub polish.
