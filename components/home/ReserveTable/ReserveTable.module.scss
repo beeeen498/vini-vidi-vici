@@ -107,6 +107,10 @@
     font-weight: 600;
     z-index: 100;
     animation: slideUp 0.3s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
 
   @keyframes slideUp {

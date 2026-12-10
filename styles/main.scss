@@ -90,7 +90,8 @@ button {
   font-weight: bold;
   transition: all 0.2s ease;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     background-color: var(--gold);
   }
 }

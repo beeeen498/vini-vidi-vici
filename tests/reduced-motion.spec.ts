@@ -65,6 +65,24 @@ test.describe("with Reduce motion on", () => {
     expect(await transforms()).toEqual(before);
   });
 
+  test("the booking confirmation appears without sliding up", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#reserve").scrollIntoViewIfNeeded();
+    await page.selectOption("#partySize", "2");
+    await page.click(".react-datepicker__input-container input");
+    await page.click(".react-datepicker__navigation--next");
+    await page.click(".react-datepicker__day--015");
+    await page.selectOption("#reservationTime", "20:00");
+    await page.click('#reserve button[type="submit"]');
+
+    const toast = page.locator("#reserve").getByRole("status");
+    await expect(toast).toHaveText(/Reservation confirmed/);
+    // checked once, while it shows: it hides itself after a few seconds,
+    // and a hidden message has no animation either
+    const animation = await toast.evaluate((el) => getComputedStyle(el).animationName);
+    expect(animation).toBe("none");
+  });
+
   test("nav links jump straight to their section, without smooth scrolling", async ({
     page,
   }) => {
