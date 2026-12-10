@@ -7,16 +7,19 @@ import { test, expect } from "@playwright/test";
 test.describe("with Reduce motion on", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-  test("hero title is not split into animated letters; the video scroll stays", async ({
+  test("hero title appears without animating; the video scroll stays", async ({
     page,
   }) => {
     await page.goto("/");
     const title = page.locator("#hero h1");
 
     await expect(title).toBeVisible();
-    await expect(title).toHaveText("Veni, Vidi, Vici");
-    // SplitText would wrap every letter in its own element
-    await expect(title.locator("*")).toHaveCount(0);
+    await expect(title).toHaveAccessibleName("Veni, Vidi, Vici");
+    const animations = await page
+      .locator("#hero [data-letter], #hero [data-line]")
+      .evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName));
+    expect(animations.length).toBeGreaterThan(0);
+    expect(animations.every((n) => n === "none")).toBe(true);
 
     // the scroll-driven video is kept (GSAP's pin wraps it in a .pin-spacer)
     await expect(page.locator("#hero .pin-spacer")).toBeAttached({
@@ -109,5 +112,9 @@ test("with Reduce motion off, the hero title still animates letter by letter", a
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator("#hero h1 *").first()).toBeAttached();
+  const animation = await page
+    .locator("#hero h1 [data-letter]")
+    .first()
+    .evaluate((el) => getComputedStyle(el).animationName);
+  expect(animation).not.toBe("none");
 });

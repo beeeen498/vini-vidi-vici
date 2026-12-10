@@ -14,20 +14,19 @@ export const metadata: Metadata = {
   },
 };
 
+// Both are variable fonts: one file holds every weight, so no weight list.
+// Nothing on the site is italic, so only the normal style is loaded.
+
 // heading font
 const playfair = Playfair_Display({
   variable: "--heading-font",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
 });
 
 // body font
 const monaSans = Mona_Sans({
   variable: "--body-font",
   subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
 });
 
 export default function RootLayout({
