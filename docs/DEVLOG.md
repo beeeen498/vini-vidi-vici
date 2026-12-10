@@ -18,4 +18,5 @@ Short dated notes: what changed, which files, why. Newest first.
 - **About text** (`About.tsx`): "stripped of the bullshit" → "stripped to the essentials", same confident tone.
 - **Code review fixes** (`lib/hashNavigation.ts`, `Nav.tsx`, `Hero.tsx`, `app/layout.tsx`): Cmd/Ctrl-click on section links opens a new tab normally; the hidden page always shows again after 3 s. Tests for both in `tests/navigation.spec.ts`.
 - **Tests for the 404 link and the logo** (`tests/home-links.spec.ts`): 404 "Back to Home", logo from /menu, logo scrolls to top on home.
+- **Footer credit link for screen readers** (`Footer.tsx`, `styles/main.scss`): the period is no longer part of the link name, and a hidden "(opens in a new tab)" is read out. Added a global `.visuallyHidden` class. The footer test reads the URL from `siteConfig`.
 - Lint: 9 errors → 0 (7 warnings left, tracked in #4).

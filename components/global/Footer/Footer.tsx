@@ -49,8 +49,10 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {siteConfig.creator.name}.
+              {siteConfig.creator.name}
+              <span className="visuallyHidden"> (opens in a new tab)</span>
             </a>
+            .
           </span>{" "}
           <span>
             <Link href="/credits">Credits for Images</Link>
