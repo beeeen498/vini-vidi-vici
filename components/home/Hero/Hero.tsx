@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import Link from "next/link";
 import styles from "./Hero.module.scss";
 import SocialsIcons from "@/components/global/SocialsIcons/SocialsIcons";
+import { revealPage } from "@/lib/hashNavigation";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -17,7 +18,7 @@ function handleHashScroll() {
   const el = hash ? document.getElementById(hash) : null;
 
   if (!el) {
-    document.documentElement.classList.remove("preScroll");
+    revealPage();
     return;
   }
 
@@ -29,7 +30,7 @@ function handleHashScroll() {
     // "instant" overrides the page's CSS smooth scrolling, so the jump
     // finishes while the page is still hidden
     window.scrollTo({ top: y, behavior: "instant" });
-    document.documentElement.classList.remove("preScroll");
+    revealPage();
   }, 400);
 }
 

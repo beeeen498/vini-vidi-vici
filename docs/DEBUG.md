@@ -2,6 +2,14 @@
 
 Bugs we hit: symptom, error, cause, fix, lesson. Newest first.
 
+## 2026-12-10 — Blank page after Cmd/Ctrl-click, or when the hero video fails
+
+- **Symptom:** (1) Cmd/Ctrl-click on "About Us" on /menu opened a new tab but left the current page blank. (2) On the home page, Cmd/Ctrl-click opened no new tab at all. (3) If the hero video never loaded, going to a section from /menu left the page blank forever.
+- **Error:** none; found in code review, reproduced with Playwright (`click({ modifiers: ["ControlOrMeta"] })`, `page.route(...).abort()` on the video).
+- **Cause:** the nav click handler always hid the page (`preScroll`) or cancelled the click, even for new-tab clicks; only the hero removed the class, and only after the video's metadata loaded, with no time limit.
+- **Fix:** `lib/hashNavigation.ts`: new-tab clicks are left to the browser (`isNewTabClick`), hiding always ends after 3 s (`hidePageUntilHashScroll`), and it is the one place that hides or reveals the page (also the inline script in `layout.tsx`).
+- **Lesson:** a custom click handler on a link must respect modifier clicks. Anything that hides the UI needs a time limit. Keep state like a CSS class name in one module, not spread across files.
+
 ## 2026-12-10 — New navigation tests flaky on CI only
 
 - **Symptom:** tests passed locally but failed or needed retries on GitHub Actions.

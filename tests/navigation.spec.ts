@@ -79,6 +79,40 @@ for (const [linkName, sectionId] of [
   });
 }
 
+for (const startPage of ["/", "/menu"]) {
+  test(`Cmd/Ctrl-click on a section link on ${startPage} opens a new tab and leaves this page alone`, async ({
+    page,
+  }) => {
+    await page.goto(startPage);
+
+    const newTab = page.context().waitForEvent("page");
+    await page
+      .getByRole("link", { name: "About Us", exact: true })
+      .click({ modifiers: ["ControlOrMeta"] });
+    await newTab;
+
+    // this page did not navigate and is not left hidden
+    await expect(page).toHaveURL(new RegExp(`${startPage}$`));
+    await expect(page.locator("html")).not.toHaveClass(/preScroll/);
+  });
+}
+
+test("the page is never left blank if the hero video fails to load", async ({
+  page,
+}) => {
+  // the hero's scroll pin waits for the video; make the video never load
+  await page.route("**/videos/Hero/**", (route) => route.abort());
+
+  await page.goto("/menu");
+  await page.getByRole("link", { name: "About Us", exact: true }).click();
+
+  // without the video the hero never tidies the URL, so #about may stay
+  await expect(page).toHaveURL(/\/(#about)?$/);
+  await expect(page.locator("html")).not.toHaveClass(/preScroll/, {
+    timeout: 5000,
+  });
+});
+
 test("going to a home section from the menu shows no visible scroll jump", async ({
   page,
 }) => {

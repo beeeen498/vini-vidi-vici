@@ -16,4 +16,5 @@ Short dated notes: what changed, which files, why. Newest first.
 - **Footer credit links to the portfolio** (`Footer.tsx`, `config/siteConfig.ts`): "Ben Kedem" opens https://www.benkedem.co/ in a new tab (was `href=""`). Address lives in `siteConfig.creator`. Test: `tests/footer.spec.ts`.
 - **Social icons are decoration** (`SocialsIcons.tsx`, `config/siteConfig.ts`): the restaurant is fictional, so the icons are hidden from screen readers (`aria-hidden`) and no longer look clickable; removed the unused `siteConfig.socials` (`"#"` links). Test: `tests/socials.spec.ts`.
 - **About text** (`About.tsx`): "stripped of the bullshit" → "stripped to the essentials", same confident tone.
+- **Code review fixes** (`lib/hashNavigation.ts`, `Nav.tsx`, `Hero.tsx`, `app/layout.tsx`): Cmd/Ctrl-click on section links opens a new tab normally; the hidden page always shows again after 3 s. Tests for both in `tests/navigation.spec.ts`.
 - Lint: 9 errors → 0 (7 warnings left, tracked in #4).
